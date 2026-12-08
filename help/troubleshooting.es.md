@@ -26,7 +26,7 @@ instalados por una versión anterior y retirados después (naviaW, naviaWS) apar
 
 Cuando un mapa no se puede instalar, actualizar o quitar, un mensaje enumera los fallos. Los detalles
 también se escriben en el panel de registro de QGIS: *Ver → Paneles → Mensajes de registro*, pestaña
-*Scientific Color Maps V9*. El *modo de depuración* de la
+*Scientific Color Maps*. El *modo de depuración* de la
 [configuración](usage/window.md#configuracion) añade más mensajes.
 
 ## Informar de un problema

@@ -12,10 +12,10 @@ QGIS **3.40** ou plus récent, y compris **QGIS 4**. L'extension n'a besoin de r
 
 L'extension ajoute :
 
-- le menu *Extensions → Scientific Color Maps V9*, avec *Parcourir les palettes XML* (la fenêtre de
+- le menu *Extensions → Scientific Color Maps*, avec *Parcourir les palettes XML* (la fenêtre de
   l'extension), *Paramètres* et *Aide* ;
 - une barre d'outils avec un bouton qui ouvre la fenêtre de l'extension ;
-- une page *Scientific Color Maps V9* dans *Préférences → Options…*.
+- une page *Scientific Color Maps* dans *Préférences → Options…*.
 
 ## Depuis un fichier zip
 

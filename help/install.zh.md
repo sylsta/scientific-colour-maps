@@ -12,9 +12,9 @@ QGIS **3.40** 或更高版本，包括 **QGIS 4**。插件不需要其他任何�
 
 插件会添加：
 
-- *插件 → Scientific Color Maps V9* 菜单，包含*浏览 XML 颜色映射*（插件窗口）、*设置*和*帮助*；
+- *插件 → Scientific Color Maps* 菜单，包含*浏览 XML 颜色映射*（插件窗口）、*设置*和*帮助*；
 - 一个工具栏，其中有一个打开插件窗口的按钮；
-- *设置 → 选项…* 中的 *Scientific Color Maps V9* 页面。
+- *设置 → 选项…* 中的 *Scientific Color Maps* 页面。
 
 ## 从 zip 文件安装
 

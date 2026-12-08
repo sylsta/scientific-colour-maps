@@ -1,5 +1,5 @@
 # Opened by the "Report an issue" button of the plugin settings page
-# (Settings > Options > Scientific Color Maps V9), with the field "about-info"
+# (Settings > Options > Scientific Color Maps), with the field "about-info"
 # filled from the link (operating system, QGIS and plugin versions).
 name: Bug report
 description: Something does not work as expected in the plugin.
@@ -26,7 +26,7 @@ body:
       label: Steps to reproduce
       description: The steps that lead to the problem, as precisely as possible.
       placeholder: |
-        1. Open the plugin window (Plugins > Scientific Color Maps V9)
+        1. Open the plugin window (Plugins > Scientific Color Maps)
         2. Tick ...
         3. Click "Apply Changes"
     validations:
@@ -37,7 +37,7 @@ body:
     attributes:
       label: Messages
       description: |
-        Error messages, and the messages of the plugin in the QGIS log panel (View > Panels > Log Messages, tab "Scientific Color Maps V9"). Screenshots can be pasted here too.
+        Error messages, and the messages of the plugin in the QGIS log panel (View > Panels > Log Messages, tab "Scientific Color Maps"). Screenshots can be pasted here too.
       render: text
     validations:
       required: false

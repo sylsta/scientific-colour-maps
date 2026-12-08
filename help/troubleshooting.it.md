@@ -26,7 +26,7 @@ incompleta: reinstallalo.
 
 Quando una mappa non può essere installata, aggiornata o rimossa, un messaggio elenca gli errori. I
 dettagli sono scritti anche nel pannello dei log di QGIS: *Visualizza → Pannelli → Messaggi di log*,
-scheda *Scientific Color Maps V9*. La *modalità di debug* delle
+scheda *Scientific Color Maps*. La *modalità di debug* delle
 [impostazioni](usage/window.md#impostazioni) aggiunge altri messaggi.
 
 ## Segnalare un problema

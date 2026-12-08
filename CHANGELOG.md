@@ -18,12 +18,12 @@ Added:
 
 Changed:
 
-- The plugin is named "Scientific Color Maps V9"; the smart group of the Style Manager is named "Scientific Color Maps v9", and the "Scientific Color Maps v8" smart group is removed
+- The plugin is named "Scientific Color Maps", without a version number (formerly "Scientific Color Maps V8"); the smart group of the Style Manager is named "Scientific Color Maps v9", and the "Scientific Color Maps v8" smart group is removed
 - The colour maps folder is no longer a saved setting: once saved by the settings page, it kept pointing to the version 8 folder
 - The whole Scientific colour maps 9 release is kept in the repository, but the zip only takes what the plugin uses (QGIS colour ramps, SVG previews, TXT colour tables, PDFs): about 14 MB
-- The descriptions in the Plugin Manager no longer say "QGIS 3.x": the plugin also works with QGIS 4
+- The description of the plugin in the Plugin Manager is rewritten and translated: QGIS shows it in its own language (English, Arabic, Chinese, French, Greek, Italian, Portuguese, Russian, Spanish), with the link to the documentation in that language. The English text no longer runs the nine languages together, and no longer says "QGIS 3.x": the plugin also works with QGIS 4
 - New square icon, readable in the toolbar and the Plugin Manager (bars of batlow, vik and batlowS colours); it replaces the wide logo
-- *Plugins → Scientific Color Maps V9 → Help*, *Help → Plugins → Scientific Color Maps V9 - Documentation* and the *Help* button of the settings page open the documentation on Read the Docs, in the language of QGIS when it is translated (English otherwise); the *Help* button of the plugin window still opens the website of the Scientific colour maps
+- *Plugins → Scientific Color Maps → Help*, *Help → Plugins → Scientific Color Maps - Documentation* and the *Help* button of the settings page open the documentation on Read the Docs, in the language of QGIS when it is translated (English otherwise); the *Help* button of the plugin window still opens the website of the Scientific colour maps
 - Releases are published by the CI (`make release` only pushes the tag, see `PUBLISH.md`): GitLab runs the tests in QGIS 3.40 (Qt5) and QGIS 4 (Qt6), builds the zip and runs the security scan of plugins.qgis.org on it, then copies the tag to GitHub, where a workflow creates the GitHub release and uploads the zip to plugins.qgis.org. The GitHub mirror only receives the branches, and the tags of releases that passed these checks
 
 Fixed:
@@ -33,6 +33,7 @@ Fixed:
 - Reloading the plugin without restarting QGIS installed its translation a second time: it is removed when the plugin is unloaded
 - The environment variables of the settings (`QGIS_SCIENTIFIC_COLOR_MAPS_DEBUG_MODE`) are named in upper case, as the plugin reads them
 - QGIS profile files (`gui/*.db`) are no longer in the repository
+- QGIS 3 built with Qt6 refused to install the plugin: `supportsQt6=True` is now declared in `metadata.txt`
 
 ## 2.0.1 - 2026-11-25
 

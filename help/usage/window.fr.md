@@ -1,6 +1,6 @@
 # La fenêtre de l'extension
 
-Ouvrez-la par *Extensions → Scientific Color Maps V9 → Parcourir les palettes XML*, ou par le bouton
+Ouvrez-la par *Extensions → Scientific Color Maps → Parcourir les palettes XML*, ou par le bouton
 de la barre d'outils de l'extension.
 
 ## La liste des palettes
@@ -84,11 +84,11 @@ fournies avec QGIS :
 
 ## Paramètres
 
-*Extensions → Scientific Color Maps V9 → Paramètres* (ou *Préférences → Options… →
-Scientific Color Maps V9*) ouvre la page de paramètres :
+*Extensions → Scientific Color Maps → Paramètres* (ou *Préférences → Options… →
+Scientific Color Maps*) ouvre la page de paramètres :
 
 - **Mode débogage** : écrit plus de messages dans le panneau Journal de QGIS (onglet
-  *Scientific Color Maps V9*) ;
+  *Scientific Color Maps*) ;
 - **Signaler un problème** : ouvre un nouveau ticket sur GitHub, avec votre système, votre version de
   QGIS et celle de l'extension déjà remplis ;
 - **Rétablir les paramètres par défaut**.

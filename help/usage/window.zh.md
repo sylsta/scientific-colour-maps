@@ -1,6 +1,6 @@
 # 插件窗口
 
-通过*插件 → Scientific Color Maps V9 → 浏览 XML 颜色映射*打开，或点击插件工具栏上的按钮。
+通过*插件 → Scientific Color Maps → 浏览 XML 颜色映射*打开，或点击插件工具栏上的按钮。
 
 ## 颜色映射列表
 
@@ -62,8 +62,8 @@
 
 ## 设置
 
-*插件 → Scientific Color Maps V9 → 设置*（或*设置 → 选项… → Scientific Color Maps V9*）打开设置页面：
+*插件 → Scientific Color Maps → 设置*（或*设置 → 选项… → Scientific Color Maps*）打开设置页面：
 
-- **调试模式**：在 QGIS 日志面板中写入更多消息（*Scientific Color Maps V9* 选项卡）；
+- **调试模式**：在 QGIS 日志面板中写入更多消息（*Scientific Color Maps* 选项卡）；
 - **报告问题**：在 GitHub 上新建一个问题，并自动填写您的系统、QGIS 版本和插件版本；
 - **恢复默认设置**。

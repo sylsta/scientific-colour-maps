@@ -12,10 +12,10 @@ QGIS **3.40** o posterior, incluido **QGIS 4**. El complemento no necesita nada 
 
 El complemento añade:
 
-- el menú *Complementos → Scientific Color Maps V9*, con *Explorar mapas de colores XML* (la ventana
+- el menú *Complementos → Scientific Color Maps*, con *Explorar mapas de colores XML* (la ventana
   del complemento), *Configuración* y *Ayuda*;
 - una barra de herramientas con un botón que abre la ventana del complemento;
-- una página *Scientific Color Maps V9* en *Configuración → Opciones…*.
+- una página *Scientific Color Maps* en *Configuración → Opciones…*.
 
 ## Desde un archivo zip
 

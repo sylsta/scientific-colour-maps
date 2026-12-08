@@ -8,7 +8,7 @@ Version 3 of the plugin ships **Scientific colour maps 9** (November 2026): 42 c
 
 ## Features
 
-- A window (menu *Plugins → Scientific Color Maps V9*, or the toolbar button) lists the colour maps with a preview: tick them to install them in the Style Manager, untick them to remove them.
+- A window (menu *Plugins → Scientific Color Maps*, or the toolbar button) lists the colour maps with a preview: tick them to install them in the Style Manager, untick them to remove them.
 - The installed colour maps are tagged `Sci.color.maps` and grouped in the *Scientific Color Maps v9* smart group of the Style Manager.
 - The plugin only manages the colour maps it installed: a colour ramp of the same name that comes from elsewhere is never replaced nor removed.
 - Colour maps installed from an earlier version whose colours changed are marked *Update available*, and can be updated in one click; those that are no longer part of the Scientific colour maps are listed so that they can be removed.

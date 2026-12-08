@@ -26,7 +26,7 @@ installation of the plugin is incomplete: reinstall it.
 
 When a colour map cannot be installed, updated or removed, a message lists the failures. The details
 are also written in the QGIS log panel: *View → Panels → Log Messages*, tab
-*Scientific Color Maps V9*. The *Debug mode* of the [settings](usage/window.md#settings) adds more
+*Scientific Color Maps*. The *Debug mode* of the [settings](usage/window.md#settings) adds more
 messages there.
 
 ## Reporting a problem

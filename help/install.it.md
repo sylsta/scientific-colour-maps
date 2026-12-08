@@ -12,10 +12,10 @@ QGIS **3.40** o successivo, compreso **QGIS 4**. Il plugin non richiede altro.
 
 Il plugin aggiunge:
 
-- il menu *Plugin → Scientific Color Maps V9*, con *Sfoglia le mappe di colori XML* (la finestra del
+- il menu *Plugin → Scientific Color Maps*, con *Sfoglia le mappe di colori XML* (la finestra del
   plugin), *Impostazioni* e *Aiuto*;
 - una barra degli strumenti con un pulsante che apre la finestra del plugin;
-- una pagina *Scientific Color Maps V9* in *Impostazioni → Opzioni…*.
+- una pagina *Scientific Color Maps* in *Impostazioni → Opzioni…*.
 
 ## Da un file zip
 

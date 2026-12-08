@@ -1,6 +1,6 @@
 # La ventana del complemento
 
-Ábrala con *Complementos → Scientific Color Maps V9 → Explorar mapas de colores XML*, o con el botón
+Ábrala con *Complementos → Scientific Color Maps → Explorar mapas de colores XML*, o con el botón
 de la barra de herramientas del complemento.
 
 ## La lista de mapas de colores
@@ -82,11 +82,11 @@ QGIS:
 
 ## Configuración
 
-*Complementos → Scientific Color Maps V9 → Configuración* (o *Configuración → Opciones… →
-Scientific Color Maps V9*) abre la página de configuración:
+*Complementos → Scientific Color Maps → Configuración* (o *Configuración → Opciones… →
+Scientific Color Maps*) abre la página de configuración:
 
 - **Modo de depuración**: escribe más mensajes en el panel de registro de QGIS (pestaña
-  *Scientific Color Maps V9*);
+  *Scientific Color Maps*);
 - **Informar de un problema**: abre una nueva incidencia en GitHub, con su sistema y sus versiones de
   QGIS y del complemento ya rellenados;
 - **Restablecer la configuración predeterminada**.

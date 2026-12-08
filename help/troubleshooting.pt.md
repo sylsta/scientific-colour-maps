@@ -26,7 +26,7 @@ incompleta: reinstale-o.
 
 Quando um mapa não pode ser instalado, atualizado ou removido, uma mensagem lista as falhas. Os
 detalhes também são escritos no painel de registo do QGIS: *Ver → Painéis → Mensagens de registo*,
-separador *Scientific Color Maps V9*. O *modo de depuração* das
+separador *Scientific Color Maps*. O *modo de depuração* das
 [configurações](usage/window.md#configuracoes) acrescenta mais mensagens.
 
 ## Reportar um problema

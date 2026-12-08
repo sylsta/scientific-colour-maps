@@ -1,82 +1,133 @@
 [general]
 name=Scientific Color Maps
-description=Integrates "Scientific color maps V9" into the style manager
-category=Plugins
-hasProcessingProvider=False
-about=This extension adds the "Scientific color maps v9" developed by Fabio Crameri to the QGIS style manager.
+description=The Scientific colour maps of Fabio Crameri (version 9) in the QGIS Style Manager
+about=Adds the Scientific colour maps of Fabio Crameri, version 9, to the QGIS Style Manager: 42 colour maps (sequential, diverging, multi-sequential and cyclic) and 21 categorical palettes. They are perceptually uniform, perceptually ordered, readable by people with colour-vision deficiency and in black and white.
 
-    Cette extension ajoute au gestionnaire de style de QGIS les rampes de couleurs "Scientific color maps v9" développées par Fabio Crameri.
+    A window lists the colour maps with a preview: tick them to install them, untick them to remove them. They are gathered in a smart group of the Style Manager and can be used in the symbology of raster and vector layers. After an upgrade, the colour maps whose colours changed are updated in one click. QGIS 3.40 to 4.x.
 
-    Esta extensión añade al gestor de estilos de QGIS las gamas de colores «Scientific color maps v9» desarrolladas por Fabio Crameri.
+    Documentation: https://scientific-colour-maps.readthedocs.io/
 
-    Esta extensão adiciona ao gestor de estilos do QGIS as rampas de cores «Scientific color maps v9» desenvolvidas por Fabio Crameri.
-
-    Questa estensione aggiunge al gestore di stili di QGIS le scale cromatiche "Scientific color maps v9" sviluppate da Fabio Crameri.
-
-    Αυτή η επέκταση προσθέτει στο πρόγραμμα διαχείρισης στυλ του QGIS τις χρωματικές κλίμακες «Scientific color maps v9» που αναπτύχθηκαν από τον Fabio Crameri.
-
-    Это расширение добавляет в менеджер стилей QGIS цветовые шкалы «Scientific color maps v9», разработанные Фабио Крамери.
-
-    يضيف هذا الملحق إلى مدير الأنماط في QGIS سلالم الألوان "Scientific color maps v9" التي طورها Fabio Crameri.
-
-    此扩展为QGIS的样式管理器添加了由Fabio Crameri开发的"Scientific color maps v9"色阶。
-
-    See :
-        Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
-        Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
-        Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
+    If you use the Scientific colour maps in a publication, please cite them:
+    - Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
+    - Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
+    - Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
 
     Thanks to Mélina M. for introducing me to Fabio Crameri's work during our fieldwork in Cairo.
 
-about[fr]=Cette extension ajoute au gestionnaire de style de QGIS les rampes de couleurs "Scientific color maps v9" développées par Fabio Crameri.
-    Les détails concernant ces symbologies sont disponibles sur:
-    - https://www.fabiocrameri.ch/colourmaps/
-    et font l'objet de la publication scientifique :
-    - https://doi.org/10.5281/zenodo.1243862
+description[fr]=Les Scientific colour maps de Fabio Crameri (version 9) dans le gestionnaire de styles de QGIS
+about[fr]=Ajoute au gestionnaire de styles de QGIS les Scientific colour maps de Fabio Crameri, version 9 : 42 palettes (séquentielles, divergentes, multi-séquentielles et cycliques) et 21 palettes catégorielles. Elles sont perceptuellement uniformes et ordonnées, lisibles par les personnes ayant un trouble de la vision des couleurs et en noir et blanc.
 
-about[es]=Esta extensión añade al gestor de estilos de QGIS las gamas de colores «Scientific color maps v9» desarrolladas por Fabio Crameri.
-    Los detalles sobre estas simbologías están disponibles en:
-    - https://www.fabiocrameri.ch/colourmaps/
-    y son objeto de la publicación científica:
-    - https://doi.org/10.5281/zenodo.1243862
+    Une fenêtre liste les palettes avec un aperçu : cochez-les pour les installer, décochez-les pour les retirer. Elles sont réunies dans un groupe intelligent du gestionnaire de styles et s'utilisent dans la symbologie des couches raster et vecteur. Après une mise à jour, les palettes dont les couleurs ont changé se mettent à jour en un clic. QGIS 3.40 à 4.x.
 
-about[pt]=Esta extensão adiciona ao gestor de estilos do QGIS as rampas de cores «Scientific color maps v9» desenvolvidas por Fabio Crameri.
-    Os detalhes relativos a estas simbologias estão disponíveis em:
-    - https://www.fabiocrameri.ch/colourmaps/
-    e são objeto da publicação científica:
-    - https://doi.org/10.5281/zenodo.1243862
+    Documentation : https://scientific-colour-maps.readthedocs.io/fr/
 
-about[it]=Questa estensione aggiunge al gestore di stili di QGIS le scale cromatiche "Scientific color maps v9" sviluppate da Fabio Crameri.
-    I dettagli relativi a queste simbologie sono disponibili su:
-    - https://www.fabiocrameri.ch/colourmaps/
-    e sono oggetto della pubblicazione scientifica:
-    - https://doi.org/10.5281/zenodo.1243862
+    Si vous utilisez les Scientific colour maps dans une publication, merci de les citer :
+    - Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
+    - Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
+    - Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
 
-about[el]=Αυτή η επέκταση προσθέτει στο πρόγραμμα διαχείρισης στυλ του QGIS τις χρωματικές κλίμακες «Scientific color maps v9» που αναπτύχθηκαν από τον Fabio Crameri.
-    Λεπτομέρειες σχετικά με αυτές τις συμβολολογίες είναι διαθέσιμες στις διευθύνσεις:
-    - https://www.fabiocrameri.ch/colourmaps/
-    και αποτελούν αντικείμενο της επιστημονικής δημοσίευσης:
-    - https://doi.org/10.5281/zenodo.1243862
-about[ru]=Это расширение добавляет в менеджер стилей QGIS цветовые шкалы «Scientific color maps v9», разработанные Фабио Крамери.
-    Подробная информация об этих символах доступна по адресу:
-    - https://www.fabiocrameri.ch/colourmaps/
-    и является предметом научной публикации:
-    - https://doi.org/10.5281/zenodo.1243862
+    Merci à Mélina M. de m'avoir fait découvrir le travail de Fabio Crameri lors de notre terrain au Caire.
 
-about[ar]=يضيف هذا الملحق إلى مدير الأنماط في QGIS سلالم الألوان "Scientific color maps v9" التي طورها Fabio Crameri.
-    تتوفر التفاصيل المتعلقة بهذه الرموز على:
-    - https://www.fabiocrameri.ch/colourmaps/
-    وهي موضوع المنشور العلمي:
-    - https://doi.org/10.5281/zenodo.1243862
+description[es]=Los Scientific colour maps de Fabio Crameri (versión 9) en el gestor de estilos de QGIS
+about[es]=Añade al gestor de estilos de QGIS los Scientific colour maps de Fabio Crameri, versión 9: 42 mapas de colores (secuenciales, divergentes, multisecuenciales y cíclicos) y 21 paletas categóricas. Son perceptualmente uniformes y ordenados, legibles por personas con deficiencias en la visión del color y en blanco y negro.
 
-about[zh]=此扩展为QGIS的样式管理器添加了由Fabio Crameri开发的"Scientific color maps v9"色阶。
-    有关这些符号系统的详细信息，请参阅：
-    - https://www.fabiocrameri.ch/colourmaps/
-    并参阅以下科学出版物：
-    - https://doi.org/10.5281/zenodo.1243862
+    Una ventana muestra los mapas con una vista previa: márquelos para instalarlos, desmárquelos para quitarlos. Se agrupan en un grupo inteligente del gestor de estilos y se usan en la simbología de capas ráster y vectoriales. Tras una actualización, los mapas cuyos colores cambiaron se actualizan con un clic. QGIS 3.40 a 4.x.
+
+    Documentación: https://scientific-colour-maps.readthedocs.io/es/
+
+    Si usa los Scientific colour maps en una publicación, cítelos:
+    - Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
+    - Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
+    - Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
+
+    Gracias a Mélina M. por darme a conocer el trabajo de Fabio Crameri durante nuestro trabajo de campo en El Cairo.
+
+description[pt]=Os Scientific colour maps de Fabio Crameri (versão 9) no gestor de estilos do QGIS
+about[pt]=Adiciona ao gestor de estilos do QGIS os Scientific colour maps de Fabio Crameri, versão 9: 42 mapas de cores (sequenciais, divergentes, multissequenciais e cíclicos) e 21 paletas categóricas. São percetualmente uniformes e ordenados, legíveis por pessoas com deficiência na visão das cores e a preto e branco.
+
+    Uma janela lista os mapas com uma pré-visualização: marque-os para os instalar, desmarque-os para os remover. Ficam reunidos num grupo inteligente do gestor de estilos e usam-se na simbologia de camadas raster e vetoriais. Depois de uma atualização, os mapas cujas cores mudaram atualizam-se com um clique. QGIS 3.40 a 4.x.
+
+    Documentação: https://scientific-colour-maps.readthedocs.io/pt/
+
+    Se usar os Scientific colour maps numa publicação, cite-os:
+    - Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
+    - Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
+    - Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
+
+    Obrigado a Mélina M. por me ter dado a conhecer o trabalho de Fabio Crameri durante o nosso trabalho de campo no Cairo.
+
+description[it]=Le Scientific colour maps di Fabio Crameri (versione 9) nel gestore degli stili di QGIS
+about[it]=Aggiunge al gestore degli stili di QGIS le Scientific colour maps di Fabio Crameri, versione 9: 42 mappe di colori (sequenziali, divergenti, multisequenziali e cicliche) e 21 tavolozze categoriali. Sono percettivamente uniformi e ordinate, leggibili da persone con deficit della visione dei colori e in bianco e nero.
+
+    Una finestra elenca le mappe con un'anteprima: spuntale per installarle, togli la spunta per rimuoverle. Sono riunite in un gruppo intelligente del gestore degli stili e si usano nella simbologia dei layer raster e vettoriali. Dopo un aggiornamento, le mappe i cui colori sono cambiati si aggiornano con un clic. QGIS da 3.40 a 4.x.
+
+    Documentazione: https://scientific-colour-maps.readthedocs.io/it/
+
+    Se usi le Scientific colour maps in una pubblicazione, citale:
+    - Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
+    - Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
+    - Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
+
+    Grazie a Mélina M. per avermi fatto conoscere il lavoro di Fabio Crameri durante il nostro lavoro sul campo al Cairo.
+
+description[el]=Οι Scientific colour maps του Fabio Crameri (έκδοση 9) στον διαχειριστή στυλ του QGIS
+about[el]=Προσθέτει στον διαχειριστή στυλ του QGIS τις Scientific colour maps του Fabio Crameri, έκδοση 9: 42 χρωματικούς χάρτες (διαδοχικούς, αποκλίνοντες, πολλαπλά διαδοχικούς και κυκλικούς) και 21 κατηγορικές παλέτες. Είναι αντιληπτικά ομοιόμορφοι και διατεταγμένοι, αναγνώσιμοι από άτομα με διαταραχές της χρωματικής όρασης και σε ασπρόμαυρο.
+
+    Ένα παράθυρο εμφανίζει τους χάρτες με προεπισκόπηση: επιλέξτε τους για να τους εγκαταστήσετε, αποεπιλέξτε τους για να τους αφαιρέσετε. Συγκεντρώνονται σε μια έξυπνη ομάδα του διαχειριστή στυλ και χρησιμοποιούνται στον συμβολισμό ψηφιδωτών και διανυσματικών επιπέδων. Μετά από μια αναβάθμιση, οι χάρτες των οποίων τα χρώματα άλλαξαν ενημερώνονται με ένα κλικ. QGIS 3.40 έως 4.x.
+
+    Τεκμηρίωση: https://scientific-colour-maps.readthedocs.io/el/
+
+    Αν χρησιμοποιείτε τις Scientific colour maps σε μια δημοσίευση, παρακαλούμε να τις αναφέρετε:
+    - Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
+    - Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
+    - Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
+
+    Ευχαριστώ τη Mélina M. που μου γνώρισε το έργο του Fabio Crameri κατά την επιτόπια έρευνά μας στο Κάιρο.
+
+description[ru]=Scientific colour maps Фабио Крамери (версия 9) в менеджере стилей QGIS
+about[ru]=Добавляет в менеджер стилей QGIS Scientific colour maps Фабио Крамери, версия 9: 42 цветовые карты (последовательные, расходящиеся, многопоследовательные и циклические) и 21 категориальную палитру. Они перцептивно однородны и упорядочены, читаемы людьми с нарушениями цветового зрения и в чёрно-белом виде.
+
+    Окно показывает карты с предпросмотром: отметьте их, чтобы установить, снимите отметку, чтобы удалить. Они собраны в умной группе менеджера стилей и используются в оформлении растровых и векторных слоёв. После обновления карты, цвета которых изменились, обновляются одним щелчком. QGIS от 3.40 до 4.x.
+
+    Документация: https://scientific-colour-maps.readthedocs.io/ru/
+
+    Если вы используете Scientific colour maps в публикации, пожалуйста, сошлитесь на них:
+    - Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
+    - Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
+    - Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
+
+    Спасибо Мелине М. (Mélina M.), которая познакомила меня с работами Фабио Крамери во время нашей полевой работы в Каире.
+
+description[ar]=خرائط Scientific colour maps لـ Fabio Crameri (الإصدار 9) في مدير الأنماط في QGIS
+about[ar]=يضيف إلى مدير الأنماط في QGIS خرائط Scientific colour maps التي طورها Fabio Crameri، الإصدار 9: 42 خريطة ألوان (متتابعة ومتباعدة ومتعددة التتابع ودورية) و21 لوحة فئوية. وهي منتظمة ومرتبة إدراكيًا، ومقروءة لذوي ضعف رؤية الألوان وبالأبيض والأسود.
+
+    تعرض نافذة الخرائط مع معاينة: حدّدها لتثبيتها وألغِ تحديدها لإزالتها. تُجمع في مجموعة ذكية في مدير الأنماط وتُستخدم في ترميز الطبقات النقطية والمتجهية. بعد الترقية، تُحدَّث الخرائط التي تغيرت ألوانها بنقرة واحدة. QGIS من 3.40 إلى 4.x.
+
+    التوثيق: https://scientific-colour-maps.readthedocs.io/ar/
+
+    إذا استخدمت Scientific colour maps في منشور، يُرجى الاستشهاد بها:
+    - Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
+    - Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
+    - Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
+
+    شكرًا لـ Mélina M. التي عرّفتني على أعمال Fabio Crameri خلال عملنا الميداني في القاهرة.
+
+description[zh]=Fabio Crameri 的 Scientific colour maps（第 9 版），用于 QGIS 样式管理器
+about[zh]=将 Fabio Crameri 的 Scientific colour maps 第 9 版添加到 QGIS 样式管理器：42 个颜色映射（顺序、发散、多段顺序和循环）和 21 个分类调色板。它们感知均匀、感知有序，色觉障碍人士可读，黑白打印也可读。
+
+    一个窗口列出颜色映射及其预览：勾选即可安装，取消勾选即可移除。它们汇集在样式管理器的一个智能组中，可用于栅格和矢量图层的符号化。升级后，颜色发生变化的映射可一键更新。支持 QGIS 3.40 至 4.x。
+
+    文档：https://scientific-colour-maps.readthedocs.io/zh/
+
+    如果您在出版物中使用 Scientific colour maps，请引用：
+    - Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
+    - Crameri, F. (2018), Geodynamic diagnostics, scientific visualisation and StagLab 3.0, Geosci. Model Dev., 11, 2541-2562, https://doi.org/10.5194/gmd-11-2541-2018
+    - Crameri, F., G.E. Shephard, and P.J. Heron (2020), The misuse of colour in science communication, Nature Communications, 11, 5444, https://doi.org/10.1038/s41467-020-19160-7
+
+    感谢 Mélina M. 在我们于开罗的实地考察中向我介绍了 Fabio Crameri 的工作。
 
 icon=resources/images/icon.png
-tags=Scientific Color Maps V9, Palette, Fabio Crameri, Color Map, Style Manager
+tags=Scientific colour maps, Fabio Crameri, Color Map, Color Ramp, Palette, Style Manager, Symbology, colour-vision deficiency
 
 # credits and contact
 author=Sylvain Théry - CNRS - UMR 5281 ART-Dev
@@ -90,6 +141,8 @@ deprecated=False
 experimental=False
 qgisMinimumVersion=3.40
 qgisMaximumVersion=4.99
+# QGIS 3 built with Qt6 refuses plugins without this flag (QGIS 4 no longer checks it)
+supportsQt6=True
 
 # versioning
 version=3.0.0
@@ -102,12 +155,12 @@ changelog=
         - Tests of the colour maps dialog in QGIS (install, update, removal, smart group), run in QGIS 3.40 (Qt5) and QGIS 4 (Qt6)
         - Documentation on Read the Docs (https://scientific-colour-maps.readthedocs.io/) in 9 languages (English, Arabic, Chinese, French, Greek, Italian, Portuguese, Russian, Spanish): installation, the plugin window, choosing a colour map, troubleshooting, changelog, contributing. It replaces the Sphinx template of docs/
         Changed:
-        - The plugin is named "Scientific Color Maps V9"; the smart group of the Style Manager is named "Scientific Color Maps v9", and the "Scientific Color Maps v8" smart group is removed
+        - The plugin is named "Scientific Color Maps", without a version number (formerly "Scientific Color Maps V8"); the smart group of the Style Manager is named "Scientific Color Maps v9", and the "Scientific Color Maps v8" smart group is removed
         - The colour maps folder is no longer a saved setting: once saved by the settings page, it kept pointing to the version 8 folder
         - The whole Scientific colour maps 9 release is kept in the repository, but the zip only takes what the plugin uses (QGIS colour ramps, SVG previews, TXT colour tables, PDFs): about 14 MB
-        - The descriptions in the Plugin Manager no longer say "QGIS 3.x": the plugin also works with QGIS 4
+        - The description of the plugin in the Plugin Manager is rewritten and translated: QGIS shows it in its own language (English, Arabic, Chinese, French, Greek, Italian, Portuguese, Russian, Spanish), with the link to the documentation in that language. The English text no longer runs the nine languages together, and no longer says "QGIS 3.x": the plugin also works with QGIS 4
         - New square icon, readable in the toolbar and the Plugin Manager (bars of batlow, vik and batlowS colours); it replaces the wide logo
-        - *Plugins → Scientific Color Maps V9 → Help*, *Help → Plugins → Scientific Color Maps V9 - Documentation* and the *Help* button of the settings page open the documentation on Read the Docs, in the language of QGIS when it is translated (English otherwise); the *Help* button of the plugin window still opens the website of the Scientific colour maps
+        - *Plugins → Scientific Color Maps → Help*, *Help → Plugins → Scientific Color Maps - Documentation* and the *Help* button of the settings page open the documentation on Read the Docs, in the language of QGIS when it is translated (English otherwise); the *Help* button of the plugin window still opens the website of the Scientific colour maps
         - Releases are published by the CI (make release only pushes the tag, see PUBLISH.md): GitLab runs the tests in QGIS 3.40 (Qt5) and QGIS 4 (Qt6), builds the zip and runs the security scan of plugins.qgis.org on it, then copies the tag to GitHub, where a workflow creates the GitHub release and uploads the zip to plugins.qgis.org. The GitHub mirror only receives the branches, and the tags of releases that passed these checks
         Fixed:
         - The Greek translation files named gr, replaced by el in 2.0, were back in the repository
@@ -115,6 +168,7 @@ changelog=
         - Reloading the plugin without restarting QGIS installed its translation a second time: it is removed when the plugin is unloaded
         - The environment variables of the settings (QGIS_SCIENTIFIC_COLOR_MAPS_DEBUG_MODE) are named in upper case, as the plugin reads them
         - QGIS profile files (gui/*.db) are no longer in the repository
+        - QGIS 3 built with Qt6 refused to install the plugin: supportsQt6=True is now declared in metadata.txt
     2.0.1 (2026-11-25)
         Fixed:
         - Version 2.0 was blocked by the security scan of plugins.qgis.org: two assert statements (Bandit B101), in a block of __about__.py that only runs when the file is executed on its own. The block is removed

@@ -1,6 +1,6 @@
 # A janela do plugin
 
-Abra-a com *Plugins → Scientific Color Maps V9 → Explorar mapas de cores XML*, ou com o botão da barra
+Abra-a com *Plugins → Scientific Color Maps → Explorar mapas de cores XML*, ou com o botão da barra
 de ferramentas do plugin.
 
 ## A lista de mapas de cores
@@ -82,11 +82,11 @@ QGIS:
 
 ## Configurações
 
-*Plugins → Scientific Color Maps V9 → Configurações* (ou *Configurações → Opções… →
-Scientific Color Maps V9*) abre a página de configurações:
+*Plugins → Scientific Color Maps → Configurações* (ou *Configurações → Opções… →
+Scientific Color Maps*) abre a página de configurações:
 
 - **Modo de depuração**: escreve mais mensagens no painel de registo do QGIS (separador
-  *Scientific Color Maps V9*);
+  *Scientific Color Maps*);
 - **Reportar um problema**: abre um novo relatório no GitHub, com o seu sistema e as versões do QGIS e
   do plugin já preenchidos;
 - **Restaurar as configurações padrão**.

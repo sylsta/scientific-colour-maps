@@ -27,7 +27,7 @@ installées par une version précédente et retirées depuis (naviaW, naviaWS) a
 
 Quand une palette ne peut pas être installée, mise à jour ou retirée, un message liste les échecs. Le
 détail est aussi écrit dans le panneau Journal de QGIS : *Vue → Panneaux → Journal des messages*,
-onglet *Scientific Color Maps V9*. Le *mode débogage* des [paramètres](usage/window.md#parametres)
+onglet *Scientific Color Maps*. Le *mode débogage* des [paramètres](usage/window.md#parametres)
 y ajoute d'autres messages.
 
 ## Signaler un problème

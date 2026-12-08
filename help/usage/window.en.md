@@ -1,6 +1,6 @@
 # The plugin window
 
-Open it with *Plugins → Scientific Color Maps V9 → Browse XML Color Maps*, or with the button of the
+Open it with *Plugins → Scientific Color Maps → Browse XML Color Maps*, or with the button of the
 plugin toolbar.
 
 ## The list of colour maps
@@ -79,10 +79,10 @@ Once installed, the colour maps are in the colour ramp lists of QGIS, like the b
 
 ## Settings
 
-*Plugins → Scientific Color Maps V9 → Settings* (or *Settings → Options… → Scientific Color Maps V9*)
+*Plugins → Scientific Color Maps → Settings* (or *Settings → Options… → Scientific Color Maps*)
 opens the settings page:
 
-- **Debug mode**: writes more messages in the QGIS log panel (tab *Scientific Color Maps V9*);
+- **Debug mode**: writes more messages in the QGIS log panel (tab *Scientific Color Maps*);
 - **Report an issue**: opens a new issue on GitHub, with your system, QGIS and plugin versions filled
   in;
 - **Reset settings to factory defaults**.
