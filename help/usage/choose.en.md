@@ -52,6 +52,9 @@ Palettes of distinct colours for data in classes with no order: land use, geolog
 categories. Use them with the *Categorized* renderer of vector layers or with *Paletted/Unique
 values* for rasters.
 
+The plugin installs them as discrete colour ramps: each class takes one of the colours of the
+palette, never a blend of two.
+
 Categorical: the 21 palettes whose name ends with `S` (batlowS, hawaiiS, tokyoS…).
 
 ## More

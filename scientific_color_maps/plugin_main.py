@@ -56,7 +56,9 @@ class ScientificColorMap:
 
         # translation
         # initialize the locale
-        self.locale: str = QgsSettings().value("locale/userLocale", QLocale().name())[0:2]
+        self.locale: str = (
+            QgsSettings().value("locale/userLocale", QLocale().name()) or "en"
+        )[0:2]
         locale_path: Path = (
             DIR_PLUGIN_ROOT / "resources" / "i18n" / f"plugin_translation_{self.locale}.qm"
         )
@@ -233,6 +235,9 @@ class ScientificColorMap:
         # close dialog if open
         if self.file_browser_dialog:
             self.file_browser_dialog.close()
+            # parented to the main window: without deleteLater() it would outlive
+            # the plugin, and a reloaded plugin would leave one more in memory
+            self.file_browser_dialog.deleteLater()
             self.file_browser_dialog = None
 
         # remove the translation: reloading the plugin would install it again

@@ -52,6 +52,9 @@ Paletas de colores distintos para datos en clases sin orden: usos del suelo, uni
 categorías. Úselas con el renderizador *Categorizado* de las capas vectoriales, o *Valores
 únicos/paletizado* para los rásteres.
 
+El complemento las instala como rampas de color discretas: cada clase toma uno de los colores de
+la paleta, nunca una mezcla de dos.
+
 Categóricos: las 21 paletas cuyo nombre termina en `S` (batlowS, hawaiiS, tokyoS…).
 
 ## Más información

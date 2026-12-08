@@ -52,6 +52,9 @@ Des palettes de couleurs distinctes pour des données en classes sans ordre : oc
 géologiques, catégories. Utilisez-les avec le rendu *Catégorisé* des couches vecteur, ou
 *Valeurs uniques/palette* pour les rasters.
 
+Le plugin les installe comme des dégradés discrets : chaque classe prend l'une des couleurs de la
+palette, jamais un mélange de deux.
+
 Catégorielles : les 21 palettes dont le nom finit par `S` (batlowS, hawaiiS, tokyoS…).
 
 ## Pour aller plus loin

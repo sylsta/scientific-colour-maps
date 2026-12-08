@@ -52,6 +52,9 @@ Paletas de cores distintas para dados em classes sem ordem: uso do solo, unidade
 categorias. Use-as com a visualização *Categorizado* das camadas vetoriais, ou *Valores
 únicos/paleta* para os rasters.
 
+O complemento instala-as como rampas de cores discretas: cada classe recebe uma das cores da
+paleta, nunca uma mistura de duas.
+
 Categóricos: as 21 paletas cujo nome termina em `S` (batlowS, hawaiiS, tokyoS…).
 
 ## Saber mais

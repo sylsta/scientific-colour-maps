@@ -57,6 +57,9 @@ class FakeGradient:
     def isDiscrete(self):
         return self._discrete
 
+    def setDiscrete(self, discrete):
+        self._discrete = discrete
+
     def stops(self):
         return [FakeStop(offset, FakeColor(*color)) for offset, color in self._stops]
 
@@ -116,6 +119,37 @@ class TestRampSignature(unittest.TestCase):
         self.assertTrue(ramp_utils.same_ramp(FakeOtherRamp({"a": 1}), FakeOtherRamp({"a": "1"})))
         self.assertFalse(ramp_utils.same_ramp(FakeOtherRamp({"a": 1}), FakeOtherRamp({"a": 2})))
         self.assertFalse(ramp_utils.same_ramp(FakeOtherRamp({}), FakeGradient((0, 0, 0), (0, 0, 0), [])))
+
+
+class TestCategoricalPalettes(unittest.TestCase):
+    """The categorical palettes are installed as discrete ramps."""
+
+    BATLOW = COLOR_MAPS_DIR / "batlow" / "batlow_QGIS.xml"
+    BATLOW_S = COLOR_MAPS_DIR / "batlow" / "CategoricalPalettes" / "batlowS_QGIS.xml"
+
+    def setUp(self):
+        # read the files without QGIS
+        self._load = ramp_utils.load_ramp_from_xml
+        ramp_utils.load_ramp_from_xml = ramp_from_xml
+
+    def tearDown(self):
+        ramp_utils.load_ramp_from_xml = self._load
+
+    def test_is_categorical(self):
+        self.assertTrue(ramp_utils.is_categorical(self.BATLOW_S))
+        self.assertFalse(ramp_utils.is_categorical(self.BATLOW))
+
+    def test_files_are_continuous(self):
+        """The files are left as Fabio Crameri wrote them."""
+        self.assertFalse(ramp_from_xml(self.BATLOW_S).isDiscrete())
+
+    def test_shipped_ramp(self):
+        self.assertTrue(ramp_utils.load_shipped_ramp(self.BATLOW_S).isDiscrete())
+        self.assertFalse(ramp_utils.load_shipped_ramp(self.BATLOW).isDiscrete())
+        # a categorical palette installed continuous (up to 3.0.0) is an update
+        self.assertFalse(
+            ramp_utils.same_ramp(ramp_from_xml(self.BATLOW_S), ramp_utils.load_shipped_ramp(self.BATLOW_S))
+        )
 
 
 class TestShippedColourMaps(unittest.TestCase):

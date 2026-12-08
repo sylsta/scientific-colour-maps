@@ -33,6 +33,8 @@ Fixed:
 - Reloading the plugin without restarting QGIS installed its translation a second time: it is removed when the plugin is unloaded
 - The environment variables of the settings (`QGIS_SCIENTIFIC_COLOR_MAPS_DEBUG_MODE`) are named in upper case, as the plugin reads them
 - QGIS profile files (`gui/*.db`) are no longer in the repository
+- The categorical palettes (batlowS, hawaiiS…) are installed as discrete colour ramps: their files declare a continuous gradient, so QGIS gave classes blends of two neighbouring colours that are not in the palette. Those installed by an earlier version are marked "Update available". The files of Scientific colour maps are left as they are
+- The plugin window is deleted when the plugin is unloaded, so that reloading the plugin no longer leaves a window in memory
 - QGIS 3 built with Qt6 refused to install the plugin: `supportsQt6=True` is now declared in `metadata.txt`
 
 ## 2.0.1 - 2026-11-25

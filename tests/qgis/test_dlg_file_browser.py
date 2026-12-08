@@ -19,6 +19,7 @@ start_app()
 from scientific_color_maps.gui import dlg_file_browser as dfb  # noqa: E402
 from scientific_color_maps.toolbelt.ramp_utils import (  # noqa: E402
     load_ramp_from_xml,
+    load_shipped_ramp,
     same_ramp,
 )
 from scientific_color_maps.toolbelt.style_sync import (  # noqa: E402
@@ -31,6 +32,8 @@ from scientific_color_maps.toolbelt.style_sync import (  # noqa: E402
 RAMP = QgsStyle.StyleEntity.ColorrampEntity
 VIK = dfb.COLOR_MAPS_DIR / "vik" / "vik_QGIS.xml"
 BATLOW = dfb.COLOR_MAPS_DIR / "batlow" / "batlow_QGIS.xml"
+BATLOW_S = dfb.COLOR_MAPS_DIR / "batlow" / "CategoricalPalettes" / "batlowS_QGIS.xml"
+HAWAII_S = dfb.COLOR_MAPS_DIR / "hawaii" / "CategoricalPalettes" / "hawaiiS_QGIS.xml"
 
 
 class TestColorMapsDialog(unittest.TestCase):
@@ -44,6 +47,8 @@ class TestColorMapsDialog(unittest.TestCase):
         old_vik.setColor1(QColor(0, 0, 0))
         self._add_plugin_ramp("vik", old_vik)
         self._add_plugin_ramp("batlow", load_ramp_from_xml(BATLOW))
+        # batlowS: categorical palette installed continuous, as up to 3.0.0
+        self._add_plugin_ramp("batlowS", load_ramp_from_xml(BATLOW_S))
         self.style.addFavorite(RAMP, "vik")
         # naviaW: installed by the plugin, removed from Scientific colour maps 9
         self._add_plugin_ramp("naviaW", QgsGradientColorRamp(QColor(0, 0, 0), QColor(255, 255, 255)))
@@ -74,8 +79,8 @@ class TestColorMapsDialog(unittest.TestCase):
         self.assertEqual(items["delphi"].checkState(0), Qt.CheckState.Unchecked)
         self.assertTrue(items["acton"].isDisabled())  # name used by the user's own ramp
 
-        # update available: vik only
-        self.assertEqual(set(self.dialog.outdated_ramps), {"vik"})
+        # update available: vik (colours) and batlowS (now discrete)
+        self.assertEqual(set(self.dialog.outdated_ramps), {"vik", "batlowS"})
         self.assertNotEqual(items["vik"].text(4), "")
         self.assertEqual(items["batlow"].text(4), "")
         self.assertFalse(self.dialog.update_btn.isHidden())
@@ -97,6 +102,8 @@ class TestColorMapsDialog(unittest.TestCase):
         self.assertTrue(same_ramp(self.style.colorRamp("vik"), load_ramp_from_xml(VIK)))
         self.assertIn(TAG_NAME, self.style.tagsOfSymbol(RAMP, "vik"))  # still a plugin ramp
         self.assertIn("vik", self.style.symbolsOfFavorite(RAMP))  # favourite kept
+        self.assertTrue(self.style.colorRamp("batlowS").isDiscrete())
+        self.assertIn(TAG_NAME, self.style.tagsOfSymbol(RAMP, "batlowS"))
         self.assertEqual(self.dialog.outdated_ramps, {})
         self.assertTrue(self.dialog.update_btn.isHidden())
 
@@ -123,6 +130,21 @@ class TestColorMapsDialog(unittest.TestCase):
         self.assertTrue(same_ramp(self.style.colorRamp("delphi"), load_ramp_from_xml(
             dfb.COLOR_MAPS_DIR / "delphi" / "delphi_QGIS.xml"
         )))
+
+    def test_install_categorical(self):
+        """A categorical palette is installed discrete: no blend of two of its colours."""
+        self._items()["hawaiiS"].setCheckState(0, Qt.CheckState.Checked)
+        self.dialog.apply_changes()
+        ramp = self.style.colorRamp("hawaiiS")
+        self.assertTrue(ramp.isDiscrete())
+        self.assertTrue(same_ramp(ramp, load_shipped_ramp(HAWAII_S)))
+        self.assertIn(TAG_NAME, self.style.tagsOfSymbol(RAMP, "hawaiiS"))
+        self.assertNotIn("hawaiiS", self.style.symbolsOfFavorite(RAMP))
+        self.assertNotIn("hawaiiS", self.dialog.outdated_ramps)
+        # every colour it gives is one of the palette
+        palette = {ramp.color1().name()} | {stop.color.name() for stop in ramp.stops()} | {ramp.color2().name()}
+        for i in range(7):
+            self.assertIn(ramp.color(i / 6).name(), palette)
 
     def test_smart_group(self):
         """The smart group of version 8 is replaced by the one of version 9."""

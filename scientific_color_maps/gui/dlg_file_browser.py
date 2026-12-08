@@ -28,7 +28,11 @@ from qgis.utils import iface as qgis_iface
 # project
 from scientific_color_maps.__about__ import DIR_PLUGIN_ROOT
 from scientific_color_maps.toolbelt import PlgLogger, PlgOptionsManager
-from scientific_color_maps.toolbelt.ramp_utils import load_ramp_from_xml, same_ramp
+from scientific_color_maps.toolbelt.ramp_utils import (
+    is_categorical,
+    load_shipped_ramp,
+    same_ramp,
+)
 from scientific_color_maps.toolbelt.style_sync import TAG_NAME, plugin_ramp_names
 
 # Scientific colour maps shipped with the plugin (Fabio Crameri, version 9)
@@ -376,11 +380,12 @@ class ColorRampBrowserDialog(QDialog):
         return bool(item.data(0, CONFLICT_ROLE))
 
     def _installed_ramp_differs(self, ramp_name: str, file_path: Path) -> bool:
-        """True if the installed ramp ramp_name differs from the ramp of file_path.
+        """True if the installed ramp ramp_name differs from the one the plugin
+        installs from file_path (discrete for a categorical palette).
 
         A file that cannot be read is not reported as an update.
         """
-        file_ramp = load_ramp_from_xml(file_path)
+        file_ramp = load_shipped_ramp(file_path)
         if file_ramp is None:
             return False
         return not same_ramp(self.style.colorRamp(ramp_name), file_ramp)
@@ -802,6 +807,12 @@ class ColorRampBrowserDialog(QDialog):
                     self.style.removeFavorite(
                         QgsStyle.StyleEntity.ColorrampEntity, ramp_name
                     )
+                    # categorical palette: discrete, so that QGIS never blends
+                    # two of its colours (the update keeps the tag)
+                    if is_categorical(file_path) and not self.style.addColorRamp(
+                        ramp_name, load_shipped_ramp(file_path), True
+                    ):
+                        errors.append(self.tr("Failed to update: {}").format(ramp_name))
                     installed_count += 1
                 else:
                     errors.append(self.tr("Failed to import: {}").format(ramp_name))
@@ -918,7 +929,7 @@ class ColorRampBrowserDialog(QDialog):
         errors = []
         for ramp_name in names:
             try:
-                ramp = load_ramp_from_xml(self.outdated_ramps[ramp_name])
+                ramp = load_shipped_ramp(self.outdated_ramps[ramp_name])
                 if ramp is None:
                     errors.append(self.tr("Failed to read: {}").format(ramp_name))
                 elif self.style.addColorRamp(ramp_name, ramp, True):

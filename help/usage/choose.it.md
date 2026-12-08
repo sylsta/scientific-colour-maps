@@ -52,6 +52,9 @@ Tavolozze di colori distinti per dati in classi senza ordine: uso del suolo, uni
 categorie. Usale con la visualizzazione *Categorizzato* dei layer vettoriali, o *Valori
 univoci/paletta* per i raster.
 
+Il plugin le installa come scale di colori discrete: ogni classe prende uno dei colori della
+tavolozza, mai una miscela di due.
+
 Categoriali: le 21 tavolozze il cui nome termina con `S` (batlowS, hawaiiS, tokyoS…).
 
 ## Per saperne di più

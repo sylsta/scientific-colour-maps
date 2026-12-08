@@ -7,6 +7,11 @@ the color ramp installed in the user's style.
 The XML files hold a single gradient color ramp, named as the file
 (batlow_QGIS.xml: "batlow"). They are read with QDomDocument and
 QgsSymbolLayerUtils, as QgsStyle.importXml() does.
+
+The categorical palettes (CategoricalPalettes folders) are lists of distinct
+colours, but their files declare a continuous gradient: QGIS would then blend
+neighbouring colours into colours that are not in the palette. The plugin
+installs them as discrete ramps (load_shipped_ramp), the files are left as is.
 """
 
 # standard
@@ -34,6 +39,26 @@ def load_ramp_from_xml(file_path):
     if element.isNull():
         return None
     return QgsSymbolLayerUtils.loadColorRamp(element)
+
+
+def is_categorical(file_path) -> bool:
+    """True for the file of a categorical palette (in a CategoricalPalettes folder)."""
+    return Path(file_path).parent.name == "CategoricalPalettes"
+
+
+def load_shipped_ramp(file_path):
+    """Return the color ramp the plugin installs from a colour map file, or None.
+
+    The ramp of the file, made discrete for a categorical palette: each value
+    then takes one of the colours of the palette, never a blend of two.
+
+    :param file_path: path of a *_QGIS.xml file
+    :return: QgsColorRamp (owned by the caller) or None
+    """
+    ramp = load_ramp_from_xml(file_path)
+    if ramp is not None and is_categorical(file_path) and hasattr(ramp, "setDiscrete"):
+        ramp.setDiscrete(True)
+    return ramp
 
 
 def _rgba(color) -> tuple:
