@@ -781,22 +781,7 @@ class ColorRampBrowserDialog(QDialog):
                 "#e74c3c", to_remove,
             )
 
-        # Show confirmation dialog
-        msg_box = QMessageBox(self)
-        msg_box.setWindowTitle(self.tr("Confirm Changes"))
-        msg_box.setTextFormat(Qt.TextFormat.RichText)
-        msg_box.setText("<br>".join(msg_parts))
-        msg_box.setIcon(QMessageBox.Icon.Question)
-        msg_box.setStandardButtons(
-            QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel
-        )
-        msg_box.setDefaultButton(QMessageBox.StandardButton.Cancel)
-
-        # exec() works on both PyQt5 and PyQt6 (exec_() was removed in PyQt6).
-        # Its return value is an int under PyQt6, so compare the clicked button
-        # instead of the return code to stay independent of enum/int semantics.
-        msg_box.exec()
-        if msg_box.standardButton(msg_box.clickedButton()) != QMessageBox.StandardButton.Ok:
+        if not self._confirm(self.tr("Confirm Changes"), msg_parts):
             return
 
         # Apply changes
@@ -853,6 +838,29 @@ class ColorRampBrowserDialog(QDialog):
                 self.log(message=err, log_level=Qgis.MessageLevel.Warning)
             self.show_errors(errors)
 
+    def _confirm(self, title: str, msg_parts: list) -> bool:
+        """Ask for confirmation (OK / Cancel, Cancel by default).
+
+        :param title: window title
+        :param msg_parts: lines of the rich-text message
+        :return: True if the user clicked OK
+        """
+        msg_box = QMessageBox(self)
+        msg_box.setWindowTitle(title)
+        msg_box.setTextFormat(Qt.TextFormat.RichText)
+        msg_box.setText("<br>".join(msg_parts))
+        msg_box.setIcon(QMessageBox.Icon.Question)
+        msg_box.setStandardButtons(
+            QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel
+        )
+        msg_box.setDefaultButton(QMessageBox.StandardButton.Cancel)
+
+        # exec() works on both PyQt5 and PyQt6 (exec_() was removed in PyQt6).
+        # Its return value is an int under PyQt6, so compare the clicked button
+        # instead of the return code to stay independent of enum/int semantics.
+        msg_box.exec()
+        return msg_box.standardButton(msg_box.clickedButton()) == QMessageBox.StandardButton.Ok
+
     def _names_html(self, title: str, color: str, names: list) -> list:
         """Lines of a confirmation message: a coloured title and up to 5 names."""
         lines = [f"<b style='color: {color};'>{title}</b>"]
@@ -903,17 +911,7 @@ class ColorRampBrowserDialog(QDialog):
             "Layers already styled with these color ramps keep their colours."
         ))
 
-        msg_box = QMessageBox(self)
-        msg_box.setWindowTitle(self.tr("Confirm Update"))
-        msg_box.setTextFormat(Qt.TextFormat.RichText)
-        msg_box.setText("<br>".join(msg_parts))
-        msg_box.setIcon(QMessageBox.Icon.Question)
-        msg_box.setStandardButtons(
-            QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel
-        )
-        msg_box.setDefaultButton(QMessageBox.StandardButton.Cancel)
-        msg_box.exec()
-        if msg_box.standardButton(msg_box.clickedButton()) != QMessageBox.StandardButton.Ok:
+        if not self._confirm(self.tr("Confirm Update"), msg_parts):
             return
 
         updated_count = 0

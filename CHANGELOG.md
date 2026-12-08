@@ -13,6 +13,7 @@ Added:
 - Scientific colour maps version 9 (Fabio Crameri, 18.11.2026, https://doi.org/10.5281/zenodo.1243862), with three new colour maps: batlowO, delphi and ston
 - "Update available": a colour map installed from an earlier version whose colours changed in version 9 is marked in the new "Status" column, and an "Update N palette(s)" button replaces them. Their tags and favourite state are kept, and layers already styled with them keep their colours
 - "No longer in version 9": the colour maps installed by the plugin that are no longer part of Scientific colour maps (naviaW and naviaWS) are listed in a category of their own, so that they can be removed
+- Tests of the colour maps dialog in QGIS (install, update, removal, smart group), run in QGIS 3.40 (Qt5) and QGIS 4 (Qt6)
 
 Changed:
 
@@ -20,6 +21,7 @@ Changed:
 - The colour maps folder is no longer a saved setting: once saved by the settings page, it kept pointing to the version 8 folder
 - The whole Scientific colour maps 9 release is kept in the repository, but the zip only takes what the plugin uses (QGIS colour ramps, SVG previews, TXT colour tables, PDFs): about 14 MB
 - The descriptions in the Plugin Manager no longer say "QGIS 3.x": the plugin also works with QGIS 4
+- Releases are published by the CI (`make release` only pushes the tag, see `PUBLISH.md`): GitLab runs the tests in QGIS 3.40 (Qt5) and QGIS 4 (Qt6), builds the zip and runs the security scan of plugins.qgis.org on it, then copies the tag to GitHub, where a workflow creates the GitHub release and uploads the zip to plugins.qgis.org. The GitHub mirror only receives the branches, and the tags of releases that passed these checks
 
 Fixed:
 

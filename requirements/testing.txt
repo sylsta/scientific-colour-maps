@@ -1,5 +1,6 @@
 # Testing dependencies
 # --------------------
 
+pytest>=7
 pytest-cov>=4
 packaging>=23
