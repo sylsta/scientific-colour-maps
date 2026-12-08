@@ -62,6 +62,24 @@ test:qgis4:
   <<: *test_qgis
   image: $QGIS4_IMAGE
 
+# Documentation: Read the Docs builds and publishes it from the GitHub mirror;
+# this job checks that it builds without warning (broken link, missing page...)
+docs:
+  stage: test
+  image: python:3.12
+  <<: *rules_mr_main_tags
+  needs: []
+  cache:
+    paths:
+      - .cache/pip
+  script:
+    - python -m pip install -U -r requirements/documentation.txt
+    - python -m mkdocs build --strict
+  artifacts:
+    paths:
+      - site/
+    expire_in: 1 week
+
 # -- Package and release ----------------------------------------------------
 # The zip of the tag, built by `make zip` (only the files of the colour maps the
 # plugin uses: qgis-plugin-ci would take the whole Scientific colour maps release)

@@ -8,3 +8,6 @@ __pycache__/
 
 # QGIS profile files written next to the plugin when it is run from this folder
 *.db
+
+# documentation built by mkdocs
+/site/

@@ -16,6 +16,8 @@ Version 3 of the plugin ships **Scientific colour maps 9** (November 2026): 42 c
 
 Works with QGIS 3.40 to 4.x (Qt5 and Qt6).
 
+**Documentation** (9 languages): <https://scientific-colour-maps.readthedocs.io/>
+
 ## Installation
 
 From QGIS: *Plugins → Manage and Install Plugins*, search for *Scientific Color Maps*. The plugin is published on the [QGIS plugins repository](https://plugins.qgis.org/plugins/scientific_color_maps/).

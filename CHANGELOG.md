@@ -4,7 +4,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 Before tagging a release, add a `## X.Y.Z - YYYY-MM-DD` section, then run `make changelog`: it copies this file, with the dates, into the `changelog` of `metadata.txt`. Inside a section, write `Added:`, `Changed:`, `Fixed:`… lines, not `###` headings.
 
-<!-- the documentation (docs/development/history.md) includes this file between the two markers -->
+<!-- the documentation (help/changelog.en.md) includes this file between the two markers -->
 <!-- --8<-- [start:changelog] -->
 ## 3.0.0 - 2026-12-08
 
@@ -14,6 +14,7 @@ Added:
 - "Update available": a colour map installed from an earlier version whose colours changed in version 9 is marked in the new "Status" column, and an "Update N palette(s)" button replaces them. Their tags and favourite state are kept, and layers already styled with them keep their colours
 - "No longer in version 9": the colour maps installed by the plugin that are no longer part of Scientific colour maps (naviaW and naviaWS) are listed in a category of their own, so that they can be removed
 - Tests of the colour maps dialog in QGIS (install, update, removal, smart group), run in QGIS 3.40 (Qt5) and QGIS 4 (Qt6)
+- Documentation on Read the Docs (https://scientific-colour-maps.readthedocs.io/) in 9 languages (English, Arabic, Chinese, French, Greek, Italian, Portuguese, Russian, Spanish): installation, the plugin window, choosing a colour map, troubleshooting, changelog, contributing. It replaces the Sphinx template of `docs/`
 
 Changed:
 

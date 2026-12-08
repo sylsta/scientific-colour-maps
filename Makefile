@@ -7,7 +7,7 @@ GITHUB_REPO = sylsta/scientific-colour-maps
 RELEASE_BRANCH = main
 TAG = $(VERSION)
 
-.PHONY: help pylint pep8 flake test test-qgis changelog zip release-check release
+.PHONY: help pylint pep8 flake test test-qgis changelog docs docs-serve zip release-check release
 
 help:
 	@echo "Please use \`make <target>' where <target> is one of"
@@ -17,6 +17,8 @@ help:
 	@echo "  test           run unit tests (no QGIS needed)"
 	@echo "  test-qgis      run tests that need QGIS (from a QGIS Python environment)"
 	@echo "  changelog      write the changelog of metadata.txt from CHANGELOG.md (with dates)"
+	@echo "  docs           build the documentation in site/ (stops on any warning)"
+	@echo "  docs-serve     preview the documentation on http://127.0.0.1:8000"
 	@echo "  zip            build zip package"
 	@echo "  release-check  check that version $(VERSION) can be released (changes nothing)"
 	@echo "  release        tag version $(VERSION) and push the tag: the CI publishes it (PUBLISH.md)"
@@ -44,6 +46,15 @@ test-qgis:
 
 changelog:
 	python3 scripts/update_metadata_changelog.py
+
+
+# documentation (help/, mkdocs.yml), published by Read the Docs
+docs:
+	python3 -m mkdocs build --strict
+
+
+docs-serve:
+	python3 -m mkdocs serve
 
 
 # Scientific colour maps (Fabio Crameri): the whole release is kept in the

@@ -1,0 +1,208 @@
+# Scientific Color Maps documentation — MkDocs + Material + static-i18n, published on Read the Docs.
+# Build:   python3 -m mkdocs build --strict   (or: make docs)
+# Preview: python3 -m mkdocs serve            (or: make docs-serve)
+# Pages: help/<page>.<language>.md (en is the default language, used when a translation is missing)
+
+site_name: "Scientific Color Maps – QGIS plugin documentation"
+site_description: "The Scientific colour maps of Fabio Crameri in the QGIS Style Manager"
+site_author: "Sylvain Théry – CNRS, UMR 5281 ART-Dev"
+site_url: https://scientific-colour-maps.readthedocs.io/
+repo_url: https://gitlab.huma-num.fr/sthery/scientific-colour-maps
+repo_name: scientific-colour-maps
+edit_uri: -/edit/main/help/
+docs_dir: help
+# links to missing pages or sections fail the --strict build
+validation:
+  links:
+    anchors: warn
+copyright: Copyright © 2026 Sylvain Théry – GNU GPL v2. Scientific colour maps © Fabio Crameri – MIT License
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/batlowS.svg
+  icon:
+    repo: fontawesome/brands/gitlab
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - content.action.edit
+    - content.code.copy
+    - content.tabs.link
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - toc.follow
+
+nav:
+  - Home: index.md
+  - Installation: install.md
+  - User guide:
+      - The plugin window: usage/window.md
+      - Choosing a colour map: usage/choose.md
+  - Troubleshooting: troubleshooting.md
+  - Changelog: changelog.md
+  - Contributing: contributing.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/gitlab
+      link: https://gitlab.huma-num.fr/sthery/scientific-colour-maps
+      name: Source code (GitLab Huma-Num)
+    - icon: fontawesome/brands/github
+      link: https://github.com/sylsta/scientific-colour-maps
+      name: GitHub mirror and issue tracker
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+# "Page generated on …" at the bottom of each page
+hooks:
+  - help/add_date.py
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: fr
+          name: Français
+          build: true
+          site_name: "Scientific Color Maps – documentation de l'extension QGIS"
+          nav_translations:
+            Home: Accueil
+            Installation: Installation
+            User guide: Guide d'utilisation
+            The plugin window: La fenêtre de l'extension
+            Choosing a colour map: Choisir une palette
+            Troubleshooting: Dépannage
+            Changelog: Historique des versions
+            Contributing: Contribuer
+        - locale: es
+          name: Español
+          build: true
+          site_name: "Scientific Color Maps – documentación del complemento de QGIS"
+          nav_translations:
+            Home: Inicio
+            Installation: Instalación
+            User guide: Guía de uso
+            The plugin window: La ventana del complemento
+            Choosing a colour map: Elegir un mapa de colores
+            Troubleshooting: Solución de problemas
+            Changelog: Historial de versiones
+            Contributing: Contribuir
+        - locale: it
+          name: Italiano
+          build: true
+          site_name: "Scientific Color Maps – documentazione del plugin QGIS"
+          nav_translations:
+            Home: Home
+            Installation: Installazione
+            User guide: Guida all'uso
+            The plugin window: La finestra del plugin
+            Choosing a colour map: Scegliere una mappa di colori
+            Troubleshooting: Risoluzione dei problemi
+            Changelog: Cronologia delle versioni
+            Contributing: Contribuire
+        - locale: pt
+          name: Português
+          build: true
+          site_name: "Scientific Color Maps – documentação do plugin QGIS"
+          nav_translations:
+            Home: Início
+            Installation: Instalação
+            User guide: Guia de utilização
+            The plugin window: A janela do plugin
+            Choosing a colour map: Escolher um mapa de cores
+            Troubleshooting: Resolução de problemas
+            Changelog: Histórico de versões
+            Contributing: Contribuir
+        - locale: ar
+          name: العربية
+          build: true
+          site_name: "Scientific Color Maps – توثيق إضافة QGIS"
+          nav_translations:
+            Home: الرئيسية
+            Installation: التثبيت
+            User guide: دليل الاستخدام
+            The plugin window: نافذة الإضافة
+            Choosing a colour map: اختيار خريطة ألوان
+            Troubleshooting: حل المشكلات
+            Changelog: سجل الإصدارات
+            Contributing: المساهمة
+        - locale: el
+          name: Ελληνικά
+          build: true
+          site_name: "Scientific Color Maps – τεκμηρίωση του πρόσθετου QGIS"
+          nav_translations:
+            Home: Αρχική
+            Installation: Εγκατάσταση
+            User guide: Οδηγός χρήσης
+            The plugin window: Το παράθυρο του πρόσθετου
+            Choosing a colour map: Επιλογή χρωματικού χάρτη
+            Troubleshooting: Αντιμετώπιση προβλημάτων
+            Changelog: Ιστορικό εκδόσεων
+            Contributing: Συνεισφορά
+        - locale: ru
+          name: Русский
+          build: true
+          site_name: "Scientific Color Maps – документация расширения QGIS"
+          nav_translations:
+            Home: Главная
+            Installation: Установка
+            User guide: Руководство пользователя
+            The plugin window: Окно расширения
+            Choosing a colour map: Выбор цветовой карты
+            Troubleshooting: Устранение неполадок
+            Changelog: История версий
+            Contributing: Участие в разработке
+        - locale: zh
+          name: 中文
+          build: true
+          site_name: "Scientific Color Maps – QGIS 插件文档"
+          nav_translations:
+            Home: 首页
+            Installation: 安装
+            User guide: 使用指南
+            The plugin window: 插件窗口
+            Choosing a colour map: 选择颜色映射
+            Troubleshooting: 故障排除
+            Changelog: 版本历史
+            Contributing: 参与贡献
