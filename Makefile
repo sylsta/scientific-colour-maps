@@ -42,10 +42,17 @@ changelog:
 	python3 scripts/update_metadata_changelog.py
 
 
+# Scientific colour maps (Fabio Crameri): the whole release is kept in the
+# repository, but the zip only takes what the plugin uses (QGIS colour ramps,
+# SVG previews, TXT colour tables and the PDFs: licence, README, thank you).
+# Images and files for other software would exceed the 25 MB of plugins.qgis.org.
+COLOR_MAPS_DIR = $(PLUGINNAME)/resources/ScientificColourMaps9
+
 zip:
 	rm -f ${ZIPFILE}
-	zip -9r $(ZIPFILE) $(PLUGINNAME)/* -x "*.git/*" "*.idea/*" "*.gitignore" "*pyc" "*__pycache__/*" "*doc/*" "*config/custom.ini" "*resources.qrc" "*Makefile" "*symbology-style.db" "*user-history.db" "*i18n/*.sh" "*stats/*" "*i18n/*.sh"
-	@echo "Successfully zipped to" $(ZIPFILE)
+	zip -9r $(ZIPFILE) $(PLUGINNAME)/* -x "*.git/*" "*.idea/*" "*.gitignore" "*pyc" "*__pycache__/*" "*doc/*" "*config/custom.ini" "*resources.qrc" "*Makefile" "*symbology-style.db" "*user-history.db" "*i18n/*.sh" "*stats/*" "$(COLOR_MAPS_DIR)/*"
+	find $(COLOR_MAPS_DIR) -type f \( -name "*QGIS.xml" -o -name "*.svg" -o -name "*.txt" -o -name "*.pdf" \) | LC_ALL=C sort | zip -9 -q $(ZIPFILE) -@
+	@echo "Successfully zipped to" $(ZIPFILE) "($$(du -h $(ZIPFILE) | cut -f1))"
 
 
 # -- Release --------------------------------------------------------------

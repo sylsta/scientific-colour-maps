@@ -185,6 +185,96 @@
         <source>Error removing {}: {}</source>
         <translation>خطأ أثناء إزالة {}: {}</translation>
     </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="887"/>
+        <source>Apply or restore your changes first.</source>
+        <translation>طبّق تغييراتك أو استعدها أولاً.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="915"/>
+        <source>Confirm Update</source>
+        <translation>تأكيد التحديث</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="939"/>
+        <source>Error updating {}: {}</source>
+        <translation>خطأ أثناء تحديث {}: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="933"/>
+        <source>Failed to read: {}</source>
+        <translation>فشلت القراءة: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="937"/>
+        <source>Failed to update: {}</source>
+        <translation>فشل التحديث: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="500"/>
+        <source>Name already used</source>
+        <translation>الاسم مستخدم بالفعل</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="590"/>
+        <source>No longer in version 9</source>
+        <translation>لم يعد في الإصدار 9</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="890"/>
+        <source>Replace the installed color ramps that differ from Scientific colour maps 9.</source>
+        <translation>استبدال تدرجات الألوان المثبتة التي تختلف عن Scientific colour maps 9.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="164"/>
+        <source>Status</source>
+        <translation>الحالة</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="909"/>
+        <source>The colours of Scientific colour maps 9 replace the installed ones. Layers already styled with these color ramps keep their colours.</source>
+        <translation>تحل ألوان Scientific colour maps 9 محل الألوان المثبتة. تحتفظ الطبقات المرمّزة مسبقًا بتدرجات الألوان هذه بألوانها.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="509"/>
+        <source>The installed color ramp &apos;{}&apos; differs from the one of Scientific colour maps 9 (the preview shows the new one). Click &quot;Update&quot; to replace it: its tags and favourite state are kept.</source>
+        <translation>يختلف تدرج الألوان المثبت «{}» عن تدرج Scientific colour maps 9 (تعرض المعاينة التدرج الجديد). انقر على «تحديث» لاستبداله: يتم الاحتفاظ بوسومه وحالة المفضلة.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="593"/>
+        <source>This color ramp was installed by an earlier version of the plugin and is no longer part of Scientific colour maps 9. Untick it and apply to remove it.</source>
+        <translation>تم تثبيت تدرج الألوان هذا بواسطة إصدار سابق من الملحق ولم يعد جزءًا من Scientific colour maps 9. ألغِ تحديده وطبّق التغييرات لإزالته.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="507"/>
+        <source>Update available</source>
+        <translation>تحديث متاح</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="884"/>
+        <source>Update {} palette(s)</source>
+        <translation>تحديث {} لوحة</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="907"/>
+        <source>Update {} palette(s):</source>
+        <translation>تحديث {} لوحة:</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="563"/>
+        <source>{} no longer in version 9</source>
+        <translation>{} لم تعد في الإصدار 9</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="561"/>
+        <source>{} update(s) available</source>
+        <translation>{} تحديثات متاحة</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="946"/>
+        <source>{} updated</source>
+        <translation>{} تم تحديثها</translation>
+    </message>
 </context>
 <context>
     <name>ScientificColorMap</name>

@@ -6,6 +6,25 @@ Before tagging a release, add a `## X.Y.Z - YYYY-MM-DD` section, then run `make 
 
 <!-- the documentation (docs/development/history.md) includes this file between the two markers -->
 <!-- --8<-- [start:changelog] -->
+## 3.0.0 - 2026-12-08
+
+Added:
+
+- Scientific colour maps version 9 (Fabio Crameri, 18.11.2026, https://doi.org/10.5281/zenodo.1243862), with three new colour maps: batlowO, delphi and ston
+- "Update available": a colour map installed from an earlier version whose colours changed in version 9 is marked in the new "Status" column, and an "Update N palette(s)" button replaces them. Their tags and favourite state are kept, and layers already styled with them keep their colours
+- "No longer in version 9": the colour maps installed by the plugin that are no longer part of Scientific colour maps (naviaW and naviaWS) are listed in a category of their own, so that they can be removed
+
+Changed:
+
+- The plugin is named "Scientific Color Maps V9"; the smart group of the Style Manager is named "Scientific Color Maps v9", and the "Scientific Color Maps v8" smart group is removed
+- The colour maps folder is no longer a saved setting: once saved by the settings page, it kept pointing to the version 8 folder
+- The whole Scientific colour maps 9 release is kept in the repository, but the zip only takes what the plugin uses (QGIS colour ramps, SVG previews, TXT colour tables, PDFs): about 14 MB
+- The descriptions in the Plugin Manager no longer say "QGIS 3.x": the plugin also works with QGIS 4
+
+Fixed:
+
+- The Greek translation files named `gr`, replaced by `el` in 2.0, were back in the repository
+
 ## 2.0.1 - 2026-11-25
 
 Fixed:

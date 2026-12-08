@@ -185,6 +185,96 @@
         <source>Error removing {}: {}</source>
         <translation>移除 {} 时出错：{}</translation>
     </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="887"/>
+        <source>Apply or restore your changes first.</source>
+        <translation>请先应用或恢复您的更改。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="915"/>
+        <source>Confirm Update</source>
+        <translation>确认更新</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="939"/>
+        <source>Error updating {}: {}</source>
+        <translation>更新 {} 时出错：{}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="933"/>
+        <source>Failed to read: {}</source>
+        <translation>读取失败：{}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="937"/>
+        <source>Failed to update: {}</source>
+        <translation>更新失败：{}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="500"/>
+        <source>Name already used</source>
+        <translation>名称已被使用</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="590"/>
+        <source>No longer in version 9</source>
+        <translation>不再包含于第 9 版</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="890"/>
+        <source>Replace the installed color ramps that differ from Scientific colour maps 9.</source>
+        <translation>替换与 Scientific colour maps 9 不同的已安装颜色渐变。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="164"/>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="909"/>
+        <source>The colours of Scientific colour maps 9 replace the installed ones. Layers already styled with these color ramps keep their colours.</source>
+        <translation>Scientific colour maps 9 的颜色将替换已安装的颜色。已使用这些颜色渐变设置样式的图层保留其颜色。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="509"/>
+        <source>The installed color ramp &apos;{}&apos; differs from the one of Scientific colour maps 9 (the preview shows the new one). Click &quot;Update&quot; to replace it: its tags and favourite state are kept.</source>
+        <translation>已安装的颜色渐变“{}”与 Scientific colour maps 9 中的不同（预览显示的是新版本）。点击“更新”进行替换：其标签和收藏状态将保留。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="593"/>
+        <source>This color ramp was installed by an earlier version of the plugin and is no longer part of Scientific colour maps 9. Untick it and apply to remove it.</source>
+        <translation>此颜色渐变由扩展的早期版本安装，已不再属于 Scientific colour maps 9。取消勾选并应用即可将其移除。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="507"/>
+        <source>Update available</source>
+        <translation>有可用更新</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="884"/>
+        <source>Update {} palette(s)</source>
+        <translation>更新 {} 个调色板</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="907"/>
+        <source>Update {} palette(s):</source>
+        <translation>更新 {} 个调色板：</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="563"/>
+        <source>{} no longer in version 9</source>
+        <translation>{} 个不再包含于第 9 版</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="561"/>
+        <source>{} update(s) available</source>
+        <translation>{} 个可用更新</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="946"/>
+        <source>{} updated</source>
+        <translation>已更新 {} 个</translation>
+    </message>
 </context>
 <context>
     <name>ScientificColorMap</name>

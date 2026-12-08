@@ -185,6 +185,96 @@
         <source>Error removing {}: {}</source>
         <translation>Ошибка при удалении {}: {}</translation>
     </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="887"/>
+        <source>Apply or restore your changes first.</source>
+        <translation>Сначала примените или восстановите изменения.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="915"/>
+        <source>Confirm Update</source>
+        <translation>Подтвердить обновление</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="939"/>
+        <source>Error updating {}: {}</source>
+        <translation>Ошибка при обновлении {}: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="933"/>
+        <source>Failed to read: {}</source>
+        <translation>Не удалось прочитать: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="937"/>
+        <source>Failed to update: {}</source>
+        <translation>Не удалось обновить: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="500"/>
+        <source>Name already used</source>
+        <translation>Имя уже используется</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="590"/>
+        <source>No longer in version 9</source>
+        <translation>Нет в версии 9</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="890"/>
+        <source>Replace the installed color ramps that differ from Scientific colour maps 9.</source>
+        <translation>Заменить установленные цветовые шкалы, отличающиеся от Scientific colour maps 9.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="164"/>
+        <source>Status</source>
+        <translation>Состояние</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="909"/>
+        <source>The colours of Scientific colour maps 9 replace the installed ones. Layers already styled with these color ramps keep their colours.</source>
+        <translation>Цвета Scientific colour maps 9 заменяют установленные. Слои, уже оформленные этими цветовыми шкалами, сохраняют свои цвета.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="509"/>
+        <source>The installed color ramp &apos;{}&apos; differs from the one of Scientific colour maps 9 (the preview shows the new one). Click &quot;Update&quot; to replace it: its tags and favourite state are kept.</source>
+        <translation>Установленная цветовая шкала «{}» отличается от шкалы Scientific colour maps 9 (в предпросмотре показана новая). Нажмите «Обновить», чтобы заменить её: её теги и статус избранного сохраняются.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="593"/>
+        <source>This color ramp was installed by an earlier version of the plugin and is no longer part of Scientific colour maps 9. Untick it and apply to remove it.</source>
+        <translation>Эта цветовая шкала была установлена предыдущей версией расширения и больше не входит в Scientific colour maps 9. Снимите отметку и примените, чтобы удалить её.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="507"/>
+        <source>Update available</source>
+        <translation>Доступно обновление</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="884"/>
+        <source>Update {} palette(s)</source>
+        <translation>Обновить палитры ({})</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="907"/>
+        <source>Update {} palette(s):</source>
+        <translation>Обновить палитры ({}):</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="563"/>
+        <source>{} no longer in version 9</source>
+        <translation>Нет в версии 9: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="561"/>
+        <source>{} update(s) available</source>
+        <translation>Доступно обновлений: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="946"/>
+        <source>{} updated</source>
+        <translation>Обновлено: {}</translation>
+    </message>
 </context>
 <context>
     <name>ScientificColorMap</name>

@@ -1,25 +1,25 @@
 [general]
-name=Scientific Color Maps V8
-description=Integrates "Scientific color maps V8" into the style manager
+name=Scientific Color Maps V9
+description=Integrates "Scientific color maps V9" into the style manager
 category=Plugins
 hasProcessingProvider=False
-about=This extension adds the "Scientific color maps v8" developed by Fabio Crameri to the QGIS 3.x style manager.
+about=This extension adds the "Scientific color maps v9" developed by Fabio Crameri to the QGIS style manager.
 
-    Cette extension ajoute au gestionnaire de style de QGIS 3.x les rampes de couleurs "Scientific color maps v8" développées par Fabio Crameri.
+    Cette extension ajoute au gestionnaire de style de QGIS les rampes de couleurs "Scientific color maps v9" développées par Fabio Crameri.
 
-    Esta extensión añade al gestor de estilos de QGIS 3.x las gamas de colores «Scientific color maps v8» desarrolladas por Fabio Crameri.
+    Esta extensión añade al gestor de estilos de QGIS las gamas de colores «Scientific color maps v9» desarrolladas por Fabio Crameri.
 
-    Esta extensão adiciona ao gestor de estilos do QGIS 3.x as rampas de cores «Scientific color maps v8» desenvolvidas por Fabio Crameri.
+    Esta extensão adiciona ao gestor de estilos do QGIS as rampas de cores «Scientific color maps v9» desenvolvidas por Fabio Crameri.
 
-    Questa estensione aggiunge al gestore di stili di QGIS 3.x le scale cromatiche "Scientific color maps v8" sviluppate da Fabio Crameri.
+    Questa estensione aggiunge al gestore di stili di QGIS le scale cromatiche "Scientific color maps v9" sviluppate da Fabio Crameri.
 
-    Αυτή η επέκταση προσθέτει στο πρόγραμμα διαχείρισης στυλ του QGIS 3.x τις χρωματικές κλίμακες «Scientific color maps v8» που αναπτύχθηκαν από τον Fabio Crameri.
+    Αυτή η επέκταση προσθέτει στο πρόγραμμα διαχείρισης στυλ του QGIS τις χρωματικές κλίμακες «Scientific color maps v9» που αναπτύχθηκαν από τον Fabio Crameri.
 
-    Это расширение добавляет в менеджер стилей QGIS 3.x цветовые шкалы «Scientific color maps v8», разработанные Фабио Крамери.
+    Это расширение добавляет в менеджер стилей QGIS цветовые шкалы «Scientific color maps v9», разработанные Фабио Крамери.
 
-    يضيف هذا الملحق إلى مدير الأنماط في QGIS 3.x سلالم الألوان "Scientific color maps v8" التي طورها Fabio Crameri.
+    يضيف هذا الملحق إلى مدير الأنماط في QGIS سلالم الألوان "Scientific color maps v9" التي طورها Fabio Crameri.
 
-    此扩展为QGIS 3.x的样式管理器添加了由Fabio Crameri开发的"Scientific color maps v8"色阶。
+    此扩展为QGIS的样式管理器添加了由Fabio Crameri开发的"Scientific color maps v9"色阶。
 
     See :
         Crameri, F. (2018). Scientific colour maps. Zenodo. https://doi.org/10.5281/zenodo.1243862
@@ -28,55 +28,55 @@ about=This extension adds the "Scientific color maps v8" developed by Fabio Cram
 
     Thanks to Mélina M. for introducing me to Fabio Crameri's work during our fieldwork in Cairo.
 
-about[fr]=Cette extension ajoute au gestionnaire de style de QGIS 3.x les rampes de couleurs "Scientific color maps v8" développées par Fabio Crameri.
+about[fr]=Cette extension ajoute au gestionnaire de style de QGIS les rampes de couleurs "Scientific color maps v9" développées par Fabio Crameri.
     Les détails concernant ces symbologies sont disponibles sur:
     - https://www.fabiocrameri.ch/colourmaps/
     et font l'objet de la publication scientifique :
     - https://doi.org/10.5281/zenodo.1243862
 
-about[es]=Esta extensión añade al gestor de estilos de QGIS 3.x las gamas de colores «Scientific color maps v8» desarrolladas por Fabio Crameri.
+about[es]=Esta extensión añade al gestor de estilos de QGIS las gamas de colores «Scientific color maps v9» desarrolladas por Fabio Crameri.
     Los detalles sobre estas simbologías están disponibles en:
     - https://www.fabiocrameri.ch/colourmaps/
     y son objeto de la publicación científica:
     - https://doi.org/10.5281/zenodo.1243862
 
-about[pt]=Esta extensão adiciona ao gestor de estilos do QGIS 3.x as rampas de cores «Scientific color maps v8» desenvolvidas por Fabio Crameri.
+about[pt]=Esta extensão adiciona ao gestor de estilos do QGIS as rampas de cores «Scientific color maps v9» desenvolvidas por Fabio Crameri.
     Os detalhes relativos a estas simbologias estão disponíveis em:
     - https://www.fabiocrameri.ch/colourmaps/
     e são objeto da publicação científica:
     - https://doi.org/10.5281/zenodo.1243862
 
-about[it]=Questa estensione aggiunge al gestore di stili di QGIS 3.x le scale cromatiche "Scientific color maps v8" sviluppate da Fabio Crameri.
+about[it]=Questa estensione aggiunge al gestore di stili di QGIS le scale cromatiche "Scientific color maps v9" sviluppate da Fabio Crameri.
     I dettagli relativi a queste simbologie sono disponibili su:
     - https://www.fabiocrameri.ch/colourmaps/
     e sono oggetto della pubblicazione scientifica:
     - https://doi.org/10.5281/zenodo.1243862
 
-about[el]=Αυτή η επέκταση προσθέτει στο πρόγραμμα διαχείρισης στυλ του QGIS 3.x τις χρωματικές κλίμακες «Scientific color maps v8» που αναπτύχθηκαν από τον Fabio Crameri.
+about[el]=Αυτή η επέκταση προσθέτει στο πρόγραμμα διαχείρισης στυλ του QGIS τις χρωματικές κλίμακες «Scientific color maps v9» που αναπτύχθηκαν από τον Fabio Crameri.
     Λεπτομέρειες σχετικά με αυτές τις συμβολολογίες είναι διαθέσιμες στις διευθύνσεις:
     - https://www.fabiocrameri.ch/colourmaps/
     και αποτελούν αντικείμενο της επιστημονικής δημοσίευσης:
     - https://doi.org/10.5281/zenodo.1243862
-about[ru]:Это расширение добавляет в менеджер стилей QGIS 3.x цветовые шкалы «Scientific color maps v8», разработанные Фабио Крамери.
+about[ru]:Это расширение добавляет в менеджер стилей QGIS цветовые шкалы «Scientific color maps v9», разработанные Фабио Крамери.
     Подробная информация об этих символах доступна по адресу:
     - https://www.fabiocrameri.ch/colourmaps/
     и является предметом научной публикации:
     - https://doi.org/10.5281/zenodo.1243862
 
-about[ar]=يضيف هذا الملحق إلى مدير الأنماط في QGIS 3.x سلالم الألوان "Scientific color maps v8" التي طورها Fabio Crameri.
+about[ar]=يضيف هذا الملحق إلى مدير الأنماط في QGIS سلالم الألوان "Scientific color maps v9" التي طورها Fabio Crameri.
     تتوفر التفاصيل المتعلقة بهذه الرموز على:
     - https://www.fabiocrameri.ch/colourmaps/
     وهي موضوع المنشور العلمي:
     - https://doi.org/10.5281/zenodo.1243862
 
-about[zh]:此扩展为QGIS 3.x的样式管理器添加了由Fabio Crameri开发的"Scientific color maps v8"色阶。
+about[zh]:此扩展为QGIS的样式管理器添加了由Fabio Crameri开发的"Scientific color maps v9"色阶。
     有关这些符号系统的详细信息，请参阅：
     - https://www.fabiocrameri.ch/colourmaps/
     并参阅以下科学出版物：
     - https://doi.org/10.5281/zenodo.1243862
 
 icon=resources/images/scientificcolourmaps_logodark.png
-tags=Scientific Color Maps V8, Palette, Fabio Crameri, Color Map, Style Manager
+tags=Scientific Color Maps V9, Palette, Fabio Crameri, Color Map, Style Manager
 
 # credits and contact
 author=Sylvain Théry - CNRS - UMR 5281 ART-Dev
@@ -92,8 +92,20 @@ qgisMinimumVersion=3.40
 qgisMaximumVersion=4.99
 
 # versioning
-version=2.0.1
+version=3.0.0
 changelog=
+    3.0.0 (2026-12-08)
+        Added:
+        - Scientific colour maps version 9 (Fabio Crameri, 18.11.2026, https://doi.org/10.5281/zenodo.1243862), with three new colour maps: batlowO, delphi and ston
+        - "Update available": a colour map installed from an earlier version whose colours changed in version 9 is marked in the new "Status" column, and an "Update N palette(s)" button replaces them. Their tags and favourite state are kept, and layers already styled with them keep their colours
+        - "No longer in version 9": the colour maps installed by the plugin that are no longer part of Scientific colour maps (naviaW and naviaWS) are listed in a category of their own, so that they can be removed
+        Changed:
+        - The plugin is named "Scientific Color Maps V9"; the smart group of the Style Manager is named "Scientific Color Maps v9", and the "Scientific Color Maps v8" smart group is removed
+        - The colour maps folder is no longer a saved setting: once saved by the settings page, it kept pointing to the version 8 folder
+        - The whole Scientific colour maps 9 release is kept in the repository, but the zip only takes what the plugin uses (QGIS colour ramps, SVG previews, TXT colour tables, PDFs): about 14 MB
+        - The descriptions in the Plugin Manager no longer say "QGIS 3.x": the plugin also works with QGIS 4
+        Fixed:
+        - The Greek translation files named gr, replaced by el in 2.0, were back in the repository
     2.0.1 (2026-11-25)
         Fixed:
         - Version 2.0 was blocked by the security scan of plugins.qgis.org: two assert statements (Bandit B101), in a block of __about__.py that only runs when the file is executed on its own. The block is removed

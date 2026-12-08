@@ -8,7 +8,7 @@ Dialog for browsing XML color map files and managing palettes in QGIS Style Mana
 from pathlib import Path
 
 # PyQGIS
-from qgis.core import Qgis, QgsStyle, QgsApplication
+from qgis.core import Qgis, QgsStyle, QgsApplication, QgsSymbolLayerUtils
 from qgis.PyQt.QtCore import Qt, QCoreApplication, QSize, QUrl
 from qgis.PyQt.QtGui import QIcon, QDesktopServices, QFont
 from qgis.PyQt.QtWidgets import (
@@ -28,7 +28,12 @@ from qgis.utils import iface as qgis_iface
 # project
 from scientific_color_maps.__about__ import DIR_PLUGIN_ROOT
 from scientific_color_maps.toolbelt import PlgLogger, PlgOptionsManager
+from scientific_color_maps.toolbelt.ramp_utils import load_ramp_from_xml, same_ramp
 from scientific_color_maps.toolbelt.style_sync import TAG_NAME, plugin_ramp_names
+
+# Scientific colour maps shipped with the plugin (Fabio Crameri, version 9)
+COLOR_MAPS_DIR = DIR_PLUGIN_ROOT / "resources" / "ScientificColourMaps9"
+COLOR_MAPS_PATTERN = "*QGIS.xml"
 
 # Custom data roles (fully-qualified enums: required by PyQt6, accepted by PyQt5)
 # CONFLICT_ROLE flags a ramp whose name is already used in the user's style by a
@@ -39,13 +44,19 @@ SIZE_ROLE = int(Qt.ItemDataRole.UserRole) + 3
 # Fixed display order of the category rows (General first)
 ORDER_ROLE = int(Qt.ItemDataRole.UserRole) + 4
 
+# Category keys, in display order. OBSOLETE lists the ramps installed by the
+# plugin that are no longer in the shipped colour maps (e.g. naviaW, removed in
+# version 9): they can only be removed.
+GENERAL, CATEGORICAL, OBSOLETE = "General", "Categorical Palettes", "Obsolete"
+CATEGORIES = (GENERAL, CATEGORICAL, OBSOLETE)
+
 
 class SortableTreeWidgetItem(QTreeWidgetItem):
     """Tree item with a stable, meaningful sort order.
 
     - category rows keep their fixed order (ORDER_ROLE), whatever the column;
     - "Size" sorts on the size in bytes, not on the "12.3 KB" text;
-    - "Palette" sorts on the palette name, then the ramp name;
+    - "Palette" and "Status" sort on their text, then the ramp name;
     - every other column (and every tie) sorts on the ramp name, case-insensitive.
 
     The checked state is never used as a sort key, so checking an item does not
@@ -64,10 +75,10 @@ class SortableTreeWidgetItem(QTreeWidgetItem):
             self_size, other_size = self.data(3, SIZE_ROLE), other.data(3, SIZE_ROLE)
             if self_size is not None and other_size is not None and self_size != other_size:
                 return self_size < other_size
-        elif column == 2:
-            self_pal, other_pal = self.text(2).lower(), other.text(2).lower()
-            if self_pal != other_pal:
-                return self_pal < other_pal
+        elif column in (2, 4):
+            self_text, other_text = self.text(column).lower(), other.text(column).lower()
+            if self_text != other_text:
+                return self_text < other_text
 
         return self.text(0).lower() < other.text(0).lower()
 
@@ -83,6 +94,7 @@ class ColorRampBrowserDialog(QDialog):
         "some": "#3498db",
         "none": "#7f8c8d",
         "error": "#e74c3c",
+        "update": "#e67e22",
     }
     HELP_URL = "https://www.fabiocrameri.ch/colourmaps/"
 
@@ -94,6 +106,7 @@ class ColorRampBrowserDialog(QDialog):
         self.style = QgsStyle.defaultStyle()
         self.initial_state = {}
         self.category_items = {}
+        self.outdated_ramps = {}  # ramp name -> path of its (newer) file
 
         self.setup_ui()
         self.load_xml_files()
@@ -101,8 +114,8 @@ class ColorRampBrowserDialog(QDialog):
     def setup_ui(self):
         """Set up the user interface."""
         self.setWindowTitle(self.tr("Scientific Color Maps"))
-        self.setMinimumSize(650, 500)
-        self.resize(750, 550)
+        self.setMinimumSize(750, 500)
+        self.resize(850, 550)
 
         # Main layout with margins
         layout = QVBoxLayout(self)
@@ -145,7 +158,8 @@ class ColorRampBrowserDialog(QDialog):
             self.tr("Color Ramp"),
             self.tr("Preview"),
             self.tr("Palette"),
-            self.tr("Size")
+            self.tr("Size"),
+            self.tr("Status"),
         ])
         self.file_tree.setAlternatingRowColors(True)
         self.file_tree.setRootIsDecorated(True)
@@ -162,6 +176,7 @@ class ColorRampBrowserDialog(QDialog):
         header.resizeSection(1, 120)
         header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         header.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
 
         layout.addWidget(self.file_tree)
 
@@ -221,6 +236,14 @@ class ColorRampBrowserDialog(QDialog):
         btn_layout = QHBoxLayout()
         btn_layout.setSpacing(10)
         btn_layout.addStretch()
+
+        # shown only when installed ramps differ from the shipped ones
+        self.update_btn = QPushButton()
+        self.update_btn.setIcon(QgsApplication.getThemeIcon("mActionRefresh.svg"))
+        self.update_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.update_btn.clicked.connect(self.update_outdated)
+        self.update_btn.setVisible(False)
+        btn_layout.addWidget(self.update_btn)
 
         self.apply_btn = QPushButton(self.tr("Apply Changes"))
         self.apply_btn.setIcon(QgsApplication.getThemeIcon("mActionSaveAllEdits.svg"))
@@ -352,19 +375,55 @@ class ColorRampBrowserDialog(QDialog):
         """True if the item's ramp name is already used by a non-plugin ramp."""
         return bool(item.data(0, CONFLICT_ROLE))
 
+    def _installed_ramp_differs(self, ramp_name: str, file_path: Path) -> bool:
+        """True if the installed ramp ramp_name differs from the ramp of file_path.
+
+        A file that cannot be read is not reported as an update.
+        """
+        file_ramp = load_ramp_from_xml(file_path)
+        if file_ramp is None:
+            return False
+        return not same_ramp(self.style.colorRamp(ramp_name), file_ramp)
+
+    def _new_category_item(self, category: str, label: str, icon, count: int):
+        """Create a bold, checkable category row (children are added by the caller)."""
+        category_item = SortableTreeWidgetItem(self.file_tree)
+        category_item.setData(0, ORDER_ROLE, CATEGORIES.index(category))
+        category_item.setIcon(0, icon)
+        category_item.setText(0, label)
+        category_item.setText(3, self.tr("{} items").format(count))
+        category_item.setExpanded(True)
+        category_item.setFlags(category_item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+        category_item.setCheckState(0, Qt.CheckState.Unchecked)
+
+        # bold text, colours follow the active theme
+        category_font = QFont(category_item.font(0))
+        category_font.setBold(True)
+        for col in range(5):
+            category_item.setFont(col, category_font)
+
+        self.category_items[category] = category_item
+        return category_item
+
     def load_xml_files(self):
-        """Load XML files from the configured directory, organized by category."""
+        """Load the colour map files, organized by category.
+
+        Also lists the ramps installed by the plugin that are no longer shipped
+        (category OBSOLETE), and flags installed ramps that differ from their file.
+        """
         self.file_tree.blockSignals(True)
         self.file_tree.clear()
         self.initial_state.clear()
         self.category_items.clear()
+        self.outdated_ramps = {}
 
-        directory = DIR_PLUGIN_ROOT / self.plg_settings.default_color_maps_dir
-        pattern = self.plg_settings.file_pattern
+        directory = COLOR_MAPS_DIR
+        pattern = COLOR_MAPS_PATTERN
 
         if not directory.is_dir():
             self.status_label.setText(self.tr("Directory not found: {}").format(directory))
             self._set_badge(self.tr("Error"), "error")
+            self.update_btn.setVisible(False)
             self.file_tree.blockSignals(False)
             return
 
@@ -375,63 +434,35 @@ class ColorRampBrowserDialog(QDialog):
             files_by_category = self.find_xml_files_by_category(directory, pattern)
         except Exception as e:
             self.status_label.setText(self.tr("Error searching files: {}").format(e))
+            self.update_btn.setVisible(False)
             self.file_tree.blockSignals(False)
             return
 
         total_files = 0
         installed_count = 0
         conflict_count = 0
+        shipped_ramps = set()
 
-        # Category configuration
-        category_config = {
-            'General': {
-                'icon': QgsApplication.getThemeIcon("mIconFolder.svg"),
-            },
-            'Categorical Palettes': {
-                'icon': QgsApplication.getThemeIcon("mIconColorSwatches.svg"),
-            }
+        category_icons = {
+            GENERAL: QgsApplication.getThemeIcon("mIconFolder.svg"),
+            CATEGORICAL: QgsApplication.getThemeIcon("mIconColorSwatches.svg"),
         }
-
         # Displayed (translated) category labels; dict keys stay untranslated
         category_labels = {
-            'General': self.tr("General"),
-            'Categorical Palettes': self.tr("Categorical Palettes"),
+            GENERAL: self.tr("General"),
+            CATEGORICAL: self.tr("Categorical Palettes"),
         }
 
-        # Process each category
-        for category_name in ['General', 'Categorical Palettes']:
+        for category_name in (GENERAL, CATEGORICAL):
             files = files_by_category.get(category_name, [])
-
             if not files:
                 continue
 
-            # Create category item
-            category_item = SortableTreeWidgetItem(self.file_tree)
-            category_item.setData(
-                0, ORDER_ROLE, ['General', 'Categorical Palettes'].index(category_name)
+            category_item = self._new_category_item(
+                category_name, category_labels[category_name],
+                category_icons[category_name], len(files),
             )
-            config = category_config.get(category_name)
-            category_item.setIcon(0, config['icon'])
-            category_item.setText(0, category_labels[category_name])
-            category_item.setText(1, "")
-            category_item.setText(2, "")
-            category_item.setText(3, self.tr("{} items").format(len(files)))
-            category_item.setExpanded(True)
 
-            # Make category checkable
-            category_item.setFlags(category_item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
-            category_item.setCheckState(0, Qt.CheckState.Unchecked)
-
-            # Store reference
-            self.category_items[category_name] = category_item
-
-            # Style category row: bold text, colours follow the active theme
-            category_font = QFont(category_item.font(0))
-            category_font.setBold(True)
-            for col in range(4):
-                category_item.setFont(col, category_font)
-
-            # Add files to category
             for file_info in files:
                 file_path = file_info['path']
                 palette_name = file_info['palette_name']
@@ -439,9 +470,11 @@ class ColorRampBrowserDialog(QDialog):
                 file_item = SortableTreeWidgetItem(category_item)
 
                 ramp_name = self.get_ramp_name_from_filename(file_path.name)
+                shipped_ramps.add(ramp_name)
                 is_installed = ramp_name in plugin_ramps
                 # same name already used by a ramp the plugin did not install
                 is_conflict = ramp_name in existing_ramps and not is_installed
+                is_outdated = is_installed and self._installed_ramp_differs(ramp_name, file_path)
 
                 file_item.setFlags(file_item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
                 file_item.setCheckState(
@@ -452,14 +485,26 @@ class ColorRampBrowserDialog(QDialog):
                 file_item.setData(1, Qt.ItemDataRole.UserRole, ramp_name)
                 file_item.setData(0, CONFLICT_ROLE, is_conflict)
 
+                tooltip = ""
                 if is_conflict:
                     # never overwrite nor remove the user's own ramp
                     file_item.setDisabled(True)
+                    file_item.setText(4, self.tr("Name already used"))
                     tooltip = self.tr(
                         "A color ramp named '{}' already exists in your style and was "
                         "not installed by this plugin. It is left untouched."
                     ).format(ramp_name)
-                    for col in range(4):
+                elif is_outdated:
+                    self.outdated_ramps[ramp_name] = str(file_path)
+                    file_item.setText(4, self.tr("Update available"))
+                    file_item.setIcon(4, QgsApplication.getThemeIcon("mActionRefresh.svg"))
+                    tooltip = self.tr(
+                        "The installed color ramp '{}' differs from the one of Scientific "
+                        "colour maps 9 (the preview shows the new one). Click \"Update\" to "
+                        "replace it: its tags and favourite state are kept."
+                    ).format(ramp_name)
+                if tooltip:
+                    for col in range(5):
                         file_item.setToolTip(col, tooltip)
 
                 self.initial_state[ramp_name] = is_installed
@@ -487,24 +532,32 @@ class ColorRampBrowserDialog(QDialog):
                 if is_installed:
                     installed_count += 1
 
+        obsolete_count = self._add_obsolete_items(sorted(plugin_ramps - shipped_ramps))
+
         # Update category check states
         for cat_item in self.category_items.values():
             self._update_category_check_state(cat_item)
 
         self.file_tree.blockSignals(False)
         self.apply_btn.setEnabled(False)
+        self.update_update_button()
 
         # Update status
         if conflict_count:
-            self.status_label.setText(
-                self.tr("{} palettes available ({} unavailable: name already used)").format(
-                    total_files, conflict_count
-                )
+            status = self.tr("{} palettes available ({} unavailable: name already used)").format(
+                total_files, conflict_count
             )
         else:
-            self.status_label.setText(self.tr("{} palettes available").format(total_files))
+            status = self.tr("{} palettes available").format(total_files)
+        if self.outdated_ramps:
+            status += " — " + self.tr("{} update(s) available").format(len(self.outdated_ramps))
+        if obsolete_count:
+            status += " — " + self.tr("{} no longer in version 9").format(obsolete_count)
+        self.status_label.setText(status)
 
-        if installed_count == total_files:
+        if self.outdated_ramps:
+            badge_state = "update"
+        elif installed_count == total_files:
             badge_state = "all"
         elif installed_count == 0:
             badge_state = "none"
@@ -512,6 +565,46 @@ class ColorRampBrowserDialog(QDialog):
             badge_state = "some"
 
         self._set_badge(self.tr("{} installed").format(installed_count), badge_state)
+
+    def _add_obsolete_items(self, ramp_names: list) -> int:
+        """List the ramps installed by the plugin that are no longer shipped.
+
+        They are ticked (installed) and can only be removed: untick and apply.
+        The preview is drawn from the installed ramp, as there is no file.
+
+        :param ramp_names: names of the plugin ramps without a file
+        :return: number of rows added
+        """
+        if not ramp_names:
+            return 0
+
+        category_item = self._new_category_item(
+            OBSOLETE, self.tr("No longer in version 9"),
+            QgsApplication.getThemeIcon("mIconWarning.svg"), len(ramp_names),
+        )
+        tooltip = self.tr(
+            "This color ramp was installed by an earlier version of the plugin and is no "
+            "longer part of Scientific colour maps 9. Untick it and apply to remove it."
+        )
+        for ramp_name in ramp_names:
+            item = SortableTreeWidgetItem(category_item)
+            item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+            item.setCheckState(0, Qt.CheckState.Checked)
+            item.setData(0, Qt.ItemDataRole.UserRole, "")  # no file: cannot be installed again
+            item.setData(1, Qt.ItemDataRole.UserRole, ramp_name)
+            item.setText(0, ramp_name)
+            item.setText(3, "—")
+            item.setText(4, self.tr("No longer in version 9"))
+
+            ramp = self.style.colorRamp(ramp_name)
+            if ramp is not None:
+                item.setIcon(1, QgsSymbolLayerUtils.colorRampPreviewIcon(ramp, QSize(100, 16)))
+            for col in range(5):
+                item.setToolTip(col, tooltip)
+
+            self.initial_state[ramp_name] = True
+
+        return len(ramp_names)
 
     def _is_category_item(self, item):
         """Check if item is a category."""
@@ -588,6 +681,7 @@ class ColorRampBrowserDialog(QDialog):
                 has_changes = True
                 break
         self.apply_btn.setEnabled(has_changes)
+        self.update_update_button()
 
     def select_all(self):
         """Select all file items."""
@@ -629,6 +723,7 @@ class ColorRampBrowserDialog(QDialog):
 
         self.file_tree.blockSignals(False)
         self.apply_btn.setEnabled(False)
+        self.update_update_button()
 
     def _get_file_items(self):
         """Get all file items from the tree (excluding category items)."""
@@ -657,7 +752,7 @@ class ColorRampBrowserDialog(QDialog):
             ramp_name = item.data(1, Qt.ItemDataRole.UserRole)
             is_checked = item.checkState(0) == Qt.CheckState.Checked
 
-            if is_checked and ramp_name not in existing_ramps:
+            if is_checked and file_path and ramp_name not in existing_ramps:
                 to_install.append((ramp_name, file_path))
             elif not is_checked and ramp_name in plugin_ramps:
                 to_remove.append(ramp_name)
@@ -673,38 +768,18 @@ class ColorRampBrowserDialog(QDialog):
 
         # Build confirmation message
         msg_parts = []
-
         if to_install:
-            msg_parts.append(
-                "<b style='color: #27ae60;'>➕ {}</b>".format(
-                    self.tr("Install {} palette(s):").format(len(to_install))
-                )
+            msg_parts += self._names_html(
+                "➕ " + self.tr("Install {} palette(s):").format(len(to_install)),
+                "#27ae60", [name for name, _ in to_install],
             )
-            for name, _ in to_install[:5]:
-                msg_parts.append(f"&nbsp;&nbsp;&nbsp;• {name}")
-            if len(to_install) > 5:
-                msg_parts.append(
-                    "&nbsp;&nbsp;&nbsp;<i>{}</i>".format(
-                        self.tr("... and {} more").format(len(to_install) - 5)
-                    )
-                )
-
         if to_remove:
             if msg_parts:
-                msg_parts.append("<br>")
-            msg_parts.append(
-                "<b style='color: #e74c3c;'>➖ {}</b>".format(
-                    self.tr("Remove {} palette(s):").format(len(to_remove))
-                )
+                msg_parts.append("")
+            msg_parts += self._names_html(
+                "➖ " + self.tr("Remove {} palette(s):").format(len(to_remove)),
+                "#e74c3c", to_remove,
             )
-            for name in to_remove[:5]:
-                msg_parts.append(f"&nbsp;&nbsp;&nbsp;• {name}")
-            if len(to_remove) > 5:
-                msg_parts.append(
-                    "&nbsp;&nbsp;&nbsp;<i>{}</i>".format(
-                        self.tr("... and {} more").format(len(to_remove) - 5)
-                    )
-                )
 
         # Show confirmation dialog
         msg_box = QMessageBox(self)
@@ -773,6 +848,99 @@ class ColorRampBrowserDialog(QDialog):
             self.status_label.setText(" — ".join(status_parts))
 
         # Errors: QGIS log panel (plugin tab) + a warning box with the details
+        if errors:
+            for err in errors:
+                self.log(message=err, log_level=Qgis.MessageLevel.Warning)
+            self.show_errors(errors)
+
+    def _names_html(self, title: str, color: str, names: list) -> list:
+        """Lines of a confirmation message: a coloured title and up to 5 names."""
+        lines = [f"<b style='color: {color};'>{title}</b>"]
+        lines.extend(f"&nbsp;&nbsp;&nbsp;• {name}" for name in names[:5])
+        if len(names) > 5:
+            lines.append(
+                "&nbsp;&nbsp;&nbsp;<i>{}</i>".format(
+                    self.tr("... and {} more").format(len(names) - 5)
+                )
+            )
+        return lines
+
+    def update_update_button(self):
+        """Show the Update button when installed ramps differ from their file.
+
+        It is disabled while ticks are changed: updating reloads the list.
+        """
+        count = len(self.outdated_ramps)
+        pending = self.apply_btn.isEnabled()
+        self.update_btn.setVisible(count > 0)
+        self.update_btn.setText(self.tr("Update {} palette(s)").format(count))
+        self.update_btn.setEnabled(count > 0 and not pending)
+        if pending:
+            self.update_btn.setToolTip(self.tr("Apply or restore your changes first."))
+        else:
+            self.update_btn.setToolTip(
+                self.tr(
+                    "Replace the installed color ramps that differ from Scientific colour maps 9."
+                )
+            )
+
+    def update_outdated(self):
+        """Replace the installed ramps that differ from their file, after confirmation.
+
+        QgsStyle.addColorRamp(update=True) rewrites the ramp and keeps its tags
+        (so the plugin tag) and its favourite state. Layers already styled with
+        a ramp keep their own copy of it, so their colours do not change.
+        """
+        names = sorted(self.outdated_ramps)
+        if not names:
+            return
+
+        msg_parts = self._names_html(
+            "⟳ " + self.tr("Update {} palette(s):").format(len(names)), "#e67e22", names
+        )
+        msg_parts.append("<br>" + self.tr(
+            "The colours of Scientific colour maps 9 replace the installed ones. "
+            "Layers already styled with these color ramps keep their colours."
+        ))
+
+        msg_box = QMessageBox(self)
+        msg_box.setWindowTitle(self.tr("Confirm Update"))
+        msg_box.setTextFormat(Qt.TextFormat.RichText)
+        msg_box.setText("<br>".join(msg_parts))
+        msg_box.setIcon(QMessageBox.Icon.Question)
+        msg_box.setStandardButtons(
+            QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel
+        )
+        msg_box.setDefaultButton(QMessageBox.StandardButton.Cancel)
+        msg_box.exec()
+        if msg_box.standardButton(msg_box.clickedButton()) != QMessageBox.StandardButton.Ok:
+            return
+
+        updated_count = 0
+        errors = []
+        for ramp_name in names:
+            try:
+                ramp = load_ramp_from_xml(self.outdated_ramps[ramp_name])
+                if ramp is None:
+                    errors.append(self.tr("Failed to read: {}").format(ramp_name))
+                elif self.style.addColorRamp(ramp_name, ramp, True):
+                    updated_count += 1
+                else:
+                    errors.append(self.tr("Failed to update: {}").format(ramp_name))
+            except Exception as e:
+                errors.append(self.tr("Error updating {}: {}").format(ramp_name, e))
+
+        # reload first: load_xml_files() rewrites the status label
+        self.load_xml_files()
+
+        status_parts = []
+        if updated_count:
+            status_parts.append("✓ " + self.tr("{} updated").format(updated_count))
+        if errors:
+            status_parts.append("⚠ " + self.tr("{} errors").format(len(errors)))
+        if status_parts:
+            self.status_label.setText(" — ".join(status_parts))
+
         if errors:
             for err in errors:
                 self.log(message=err, log_level=Qgis.MessageLevel.Warning)

@@ -18,7 +18,9 @@ from qgis.core import Qgis, QgsStyle
 from scientific_color_maps.toolbelt.log_handler import PlgLogger
 
 TAG_NAME = "Sci.color.maps"
-SMART_GROUP_NAME = "Scientific Color Maps v8"
+SMART_GROUP_NAME = "Scientific Color Maps v9"
+# Smart groups created by former versions of the plugin: replaced by SMART_GROUP_NAME
+OLD_SMART_GROUP_NAMES = ("Scientific Color Maps v8",)
 
 # Style item types that can carry tags (TagEntity / SmartgroupEntity cannot)
 TAGGABLE_ENTITIES = (
@@ -54,6 +56,8 @@ def sync_smart_group(style: QgsStyle) -> None:
     """Create the smart group if plugin ramps exist; when none remain, delete
     the smart group and the TAG_NAME tag (if nothing else uses it).
 
+    The smart groups of former versions (OLD_SMART_GROUP_NAMES) are deleted.
+
     :param style: style to update, usually QgsStyle.defaultStyle()
     """
     global _syncing
@@ -61,6 +65,14 @@ def sync_smart_group(style: QgsStyle) -> None:
         return
     _syncing = True
     try:
+        for old_name in OLD_SMART_GROUP_NAMES:
+            old_id = style.smartgroupId(old_name)  # 0 if not found
+            if old_id and not style.remove(QgsStyle.StyleEntity.SmartgroupEntity, old_id):
+                PlgLogger.log(
+                    message=f"Could not remove smart group: {old_name}",
+                    log_level=Qgis.MessageLevel.Warning,
+                )
+
         has_ramps = bool(plugin_ramp_names(style))
         exists = SMART_GROUP_NAME in style.smartgroupNames()
 

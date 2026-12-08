@@ -185,6 +185,96 @@
         <source>Error removing {}: {}</source>
         <translation>Σφάλμα κατά την αφαίρεση του {}: {}</translation>
     </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="887"/>
+        <source>Apply or restore your changes first.</source>
+        <translation>Εφαρμόστε ή επαναφέρετε πρώτα τις αλλαγές σας.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="915"/>
+        <source>Confirm Update</source>
+        <translation>Επιβεβαίωση ενημέρωσης</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="939"/>
+        <source>Error updating {}: {}</source>
+        <translation>Σφάλμα κατά την ενημέρωση του {}: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="933"/>
+        <source>Failed to read: {}</source>
+        <translation>Αποτυχία ανάγνωσης: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="937"/>
+        <source>Failed to update: {}</source>
+        <translation>Αποτυχία ενημέρωσης: {}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="500"/>
+        <source>Name already used</source>
+        <translation>Το όνομα χρησιμοποιείται ήδη</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="590"/>
+        <source>No longer in version 9</source>
+        <translation>Δεν υπάρχει πλέον στην έκδοση 9</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="890"/>
+        <source>Replace the installed color ramps that differ from Scientific colour maps 9.</source>
+        <translation>Αντικατάσταση των εγκατεστημένων χρωματικών κλιμάκων που διαφέρουν από τις Scientific colour maps 9.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="164"/>
+        <source>Status</source>
+        <translation>Κατάσταση</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="909"/>
+        <source>The colours of Scientific colour maps 9 replace the installed ones. Layers already styled with these color ramps keep their colours.</source>
+        <translation>Τα χρώματα των Scientific colour maps 9 αντικαθιστούν τα εγκατεστημένα. Τα επίπεδα που έχουν ήδη συμβολισμό με αυτές τις χρωματικές κλίμακες διατηρούν τα χρώματά τους.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="509"/>
+        <source>The installed color ramp &apos;{}&apos; differs from the one of Scientific colour maps 9 (the preview shows the new one). Click &quot;Update&quot; to replace it: its tags and favourite state are kept.</source>
+        <translation>Η εγκατεστημένη χρωματική κλίμακα «{}» διαφέρει από αυτή των Scientific colour maps 9 (η προεπισκόπηση δείχνει τη νέα). Κάντε κλικ στο «Ενημέρωση» για να την αντικαταστήσετε: οι ετικέτες της και η κατάσταση αγαπημένου διατηρούνται.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="593"/>
+        <source>This color ramp was installed by an earlier version of the plugin and is no longer part of Scientific colour maps 9. Untick it and apply to remove it.</source>
+        <translation>Αυτή η χρωματική κλίμακα εγκαταστάθηκε από προηγούμενη έκδοση της επέκτασης και δεν αποτελεί πλέον μέρος των Scientific colour maps 9. Αποεπιλέξτε την και εφαρμόστε για να την αφαιρέσετε.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="507"/>
+        <source>Update available</source>
+        <translation>Διαθέσιμη ενημέρωση</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="884"/>
+        <source>Update {} palette(s)</source>
+        <translation>Ενημέρωση {} παλετών</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="907"/>
+        <source>Update {} palette(s):</source>
+        <translation>Ενημέρωση {} παλετών:</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="563"/>
+        <source>{} no longer in version 9</source>
+        <translation>{} δεν υπάρχουν πλέον στην έκδοση 9</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="561"/>
+        <source>{} update(s) available</source>
+        <translation>{} διαθέσιμες ενημερώσεις</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_file_browser.py" line="946"/>
+        <source>{} updated</source>
+        <translation>{} ενημερώθηκαν</translation>
+    </message>
 </context>
 <context>
     <name>ScientificColorMap</name>
