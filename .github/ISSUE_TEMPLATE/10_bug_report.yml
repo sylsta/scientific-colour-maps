@@ -1,0 +1,56 @@
+# Opened by the "Report an issue" button of the plugin settings page
+# (Settings > Options > Scientific Color Maps V9), with the field "about-info"
+# filled from the link (operating system, QGIS and plugin versions).
+name: Bug report
+description: Something does not work as expected in the plugin.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please check that it has not already been reported in the [open issues](https://github.com/sylsta/scientific-colour-maps/issues).
+
+        Questions about the colour maps themselves (colours, choice of a colour map) are best asked to their author, Fabio Crameri: https://www.fabiocrameri.ch/colourmaps/
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The steps that lead to the problem, as precisely as possible.
+      placeholder: |
+        1. Open the plugin window (Plugins > Scientific Color Maps V9)
+        2. Tick ...
+        3. Click "Apply Changes"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Messages
+      description: |
+        Error messages, and the messages of the plugin in the QGIS log panel (View > Panels > Log Messages, tab "Scientific Color Maps V9"). Screenshots can be pasted here too.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: about-info
+    attributes:
+      label: System, QGIS and plugin versions
+      description: |
+        Filled in when the issue is opened from the "Report an issue" button of the plugin settings page. Otherwise, give your operating system, your QGIS version (Help > About) and the plugin version (Plugins > Manage and Install Plugins).
+      placeholder: |
+        - OS: ...
+        - QGIS: ...
+        - plugin version: ...
+    validations:
+      required: true

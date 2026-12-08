@@ -5,3 +5,6 @@
 
 __pycache__/
 *.py[cod]
+
+# QGIS profile files written next to the plugin when it is run from this folder
+*.db

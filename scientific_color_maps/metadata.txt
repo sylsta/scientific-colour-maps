@@ -57,7 +57,7 @@ about[el]=Αυτή η επέκταση προσθέτει στο πρόγραμ�
     - https://www.fabiocrameri.ch/colourmaps/
     και αποτελούν αντικείμενο της επιστημονικής δημοσίευσης:
     - https://doi.org/10.5281/zenodo.1243862
-about[ru]:Это расширение добавляет в менеджер стилей QGIS цветовые шкалы «Scientific color maps v9», разработанные Фабио Крамери.
+about[ru]=Это расширение добавляет в менеджер стилей QGIS цветовые шкалы «Scientific color maps v9», разработанные Фабио Крамери.
     Подробная информация об этих символах доступна по адресу:
     - https://www.fabiocrameri.ch/colourmaps/
     и является предметом научной публикации:
@@ -69,7 +69,7 @@ about[ar]=يضيف هذا الملحق إلى مدير الأنماط في QGIS 
     وهي موضوع المنشور العلمي:
     - https://doi.org/10.5281/zenodo.1243862
 
-about[zh]:此扩展为QGIS的样式管理器添加了由Fabio Crameri开发的"Scientific color maps v9"色阶。
+about[zh]=此扩展为QGIS的样式管理器添加了由Fabio Crameri开发的"Scientific color maps v9"色阶。
     有关这些符号系统的详细信息，请参阅：
     - https://www.fabiocrameri.ch/colourmaps/
     并参阅以下科学出版物：
@@ -108,6 +108,10 @@ changelog=
         - Releases are published by the CI (make release only pushes the tag, see PUBLISH.md): GitLab runs the tests in QGIS 3.40 (Qt5) and QGIS 4 (Qt6), builds the zip and runs the security scan of plugins.qgis.org on it, then copies the tag to GitHub, where a workflow creates the GitHub release and uploads the zip to plugins.qgis.org. The GitHub mirror only receives the branches, and the tags of releases that passed these checks
         Fixed:
         - The Greek translation files named gr, replaced by el in 2.0, were back in the repository
+        - The "Report an issue" button opened an empty GitHub form: the issue template it asks for (10_bug_report.yml, with the system, QGIS and plugin versions filled in) did not exist
+        - Reloading the plugin without restarting QGIS installed its translation a second time: it is removed when the plugin is unloaded
+        - The environment variables of the settings (QGIS_SCIENTIFIC_COLOR_MAPS_DEBUG_MODE) are named in upper case, as the plugin reads them
+        - QGIS profile files (gui/*.db) are no longer in the repository
     2.0.1 (2026-11-25)
         Fixed:
         - Version 2.0 was blocked by the security scan of plugins.qgis.org: two assert statements (Bandit B101), in a block of __about__.py that only runs when the file is executed on its own. The block is removed

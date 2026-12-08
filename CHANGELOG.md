@@ -26,6 +26,10 @@ Changed:
 Fixed:
 
 - The Greek translation files named `gr`, replaced by `el` in 2.0, were back in the repository
+- The "Report an issue" button opened an empty GitHub form: the issue template it asks for (`10_bug_report.yml`, with the system, QGIS and plugin versions filled in) did not exist
+- Reloading the plugin without restarting QGIS installed its translation a second time: it is removed when the plugin is unloaded
+- The environment variables of the settings (`QGIS_SCIENTIFIC_COLOR_MAPS_DEBUG_MODE`) are named in upper case, as the plugin reads them
+- QGIS profile files (`gui/*.db`) are no longer in the repository
 
 ## 2.0.1 - 2026-11-25
 

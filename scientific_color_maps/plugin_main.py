@@ -68,6 +68,7 @@ class ScientificColorMap:
             log_level=Qgis.MessageLevel.Info,
         )
 
+        self.translator = None
         if locale_path.exists():
             self.translator = QTranslator()
             self.translator.load(str(locale_path.resolve()))
@@ -233,6 +234,11 @@ class ScientificColorMap:
         if self.file_browser_dialog:
             self.file_browser_dialog.close()
             self.file_browser_dialog = None
+
+        # remove the translation: reloading the plugin would install it again
+        if self.translator is not None:
+            QCoreApplication.removeTranslator(self.translator)
+            self.translator = None
 
     def open_file_browser(self):
         """Open the color ramp browser dialog."""
