@@ -11,3 +11,9 @@ __pycache__/
 
 # documentation built by mkdocs
 /site/
+
+# test reports (pytest-cov, junit)
+.coverage
+coverage.xml
+htmlcov/
+junit/

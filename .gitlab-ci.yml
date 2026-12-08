@@ -29,7 +29,9 @@ test:unit:
       - .cache/pip
   script:
     - python -m pip install -U -r requirements/testing.txt
-    - python -m pytest tests/unit -o addopts="" -p no:cacheprovider --junitxml=junit/test-results.xml -v
+    # options of setup.cfg: coverage of scientific_color_maps (pytest-cov), shown by the README badge
+    - python -m pytest tests/unit -p no:cacheprovider -v
+  coverage: '/TOTAL.*\s+(\d+%)$/'
   artifacts:
     when: always
     reports:
