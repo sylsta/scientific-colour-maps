@@ -19,7 +19,9 @@ from scientific_color_maps.toolbelt.env_var_parser import EnvVarParser
 # ########## Classes ###############
 # ##################################
 
-PREFIX_ENV_VARIABLE = "QGIS_scientific_color_maps_"
+# Environment variables are read in upper case (QGIS_SCIENTIFIC_COLOR_MAPS_DEBUG_MODE):
+# the prefix is written so too, so that it can be used as is (tests)
+PREFIX_ENV_VARIABLE = "QGIS_SCIENTIFIC_COLOR_MAPS_"
 
 
 @dataclass

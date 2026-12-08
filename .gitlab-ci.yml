@@ -45,8 +45,8 @@ test:unit:
   script:
     # Debian-based images: their Python packages are managed by apt (PEP 668), pip cannot
     # replace them. Nothing is installed with pip: the coverage options of setup.cfg are
-    # disabled (addopts).
-    - python3 -m pytest --version || (apt-get update -qq && apt-get install -y -qq python3-pytest)
+    # disabled (addopts), pytest-cov is not in the images.
+    - python3 -m pytest --version -o addopts="" || (apt-get update -qq && apt-get install -y -qq python3-pytest)
     - python3 -c "import qgis.core; from qgis.PyQt.QtCore import QT_VERSION_STR; print('QGIS', qgis.core.Qgis.version(), '- Qt', QT_VERSION_STR)"
     - python3 -m pytest tests/qgis -o addopts="" -p no:cacheprovider --junitxml=junit/test-results.xml -v
   artifacts:
