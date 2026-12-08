@@ -8,13 +8,15 @@ GITHUB_URL = https://github.com/$(GITHUB_REPO).git
 RELEASE_BRANCH = main
 TAG = $(VERSION)
 
-.PHONY: help pylint pep8 flake zip release-check release
+.PHONY: help pylint pep8 flake test changelog zip release-check release
 
 help:
 	@echo "Please use \`make <target>' where <target> is one of"
 	@echo "  pep8           check Python code with pycodestyle (formerly pep8)"
 	@echo "  pylint         check Python code with pylint"
 	@echo "  flake          check Python code with flake8"
+	@echo "  test           run unit tests (no QGIS needed)"
+	@echo "  changelog      write the changelog of metadata.txt from CHANGELOG.md (with dates)"
 	@echo "  zip            build zip package"
 	@echo "  release-check  check that version $(VERSION) can be released (changes nothing)"
 	@echo "  release        tag version $(VERSION) and publish the zip as a GitHub release"
@@ -32,6 +34,14 @@ flake:
 	@flake8 $(PLUGINNAME)
 
 
+test:
+	python3 -m pytest -o addopts="" tests/unit
+
+
+changelog:
+	python3 scripts/update_metadata_changelog.py
+
+
 zip:
 	rm -f ${ZIPFILE}
 	zip -9r $(ZIPFILE) $(PLUGINNAME)/* -x "*.git/*" "*.idea/*" "*.gitignore" "*pyc" "*__pycache__/*" "*doc/*" "*config/custom.ini" "*resources.qrc" "*Makefile" "*symbology-style.db" "*user-history.db" "*i18n/*.sh" "*stats/*" "*i18n/*.sh"
@@ -47,6 +57,7 @@ zip:
 
 release-check:
 	@test -n "$(VERSION)" || { echo "ERROR: no version= line in $(PLUGINNAME)/metadata.txt"; exit 1; }
+	@python3 scripts/update_metadata_changelog.py --check || { echo "ERROR: CHANGELOG.md needs a '## $(VERSION) - YYYY-MM-DD' section, copied into metadata.txt by make changelog (then commit)"; exit 1; }
 	@command -v gh >/dev/null || { echo "ERROR: GitHub CLI (gh) not found, see https://cli.github.com"; exit 1; }
 	@gh auth status >/dev/null 2>&1 || { echo "ERROR: gh is not logged in, run: gh auth login"; exit 1; }
 	@test "$$(git rev-parse --abbrev-ref HEAD)" = "$(RELEASE_BRANCH)" || { echo "ERROR: not on branch $(RELEASE_BRANCH)"; exit 1; }
@@ -65,17 +76,11 @@ release: release-check zip
 	@# tag on GitLab first (lightweight tag = same ref value as the one GitHub creates)
 	@git rev-parse -q --verify "refs/tags/$(TAG)" >/dev/null || git tag "$(TAG)"
 	git push origin "refs/tags/$(TAG)"
-	@# release notes = the "$(VERSION) (...)" entry of changelog= in metadata.txt
+	@# release notes = the "## $(VERSION) - ..." section of CHANGELOG.md
 	@notes=$$(mktemp); \
-	awk -v v="$(VERSION)" ' \
-		/^changelog=/ { c = 1; next } \
-		c && /^[^ \t]/ { c = 0 } \
-		c && index($$0, "    " v " ") == 1 { p = 1; next } \
-		p && /^    [^ \t]/ { p = 0 } \
-		p { sub(/^[ \t]+/, ""); print } \
-	' $(PLUGINNAME)/metadata.txt > "$$notes"; \
+	awk -v tag="$(TAG)" 'index($$0, "## " tag " ") == 1 { on = 1; next } on && /^(## |<!--)/ { exit } on' CHANGELOG.md > "$$notes"; \
 	if [ -s "$$notes" ]; then notes_opt="--notes-file $$notes"; else notes_opt="--generate-notes"; fi; \
 	echo "Creating GitHub release $(TAG) with $(ZIPFILE)"; \
-	gh release create "$(TAG)" "$(ZIPFILE)" --repo $(GITHUB_REPO) --target "$$(git rev-parse HEAD)" --title "$(TAG)" $$notes_opt; \
+	gh release create "$(TAG)" "$(ZIPFILE)" --repo $(GITHUB_REPO) --target "$$(git rev-parse HEAD)" --title "Scientific Color Maps $(TAG)" $$notes_opt; \
 	status=$$?; rm -f "$$notes"; exit $$status
 	@echo "Released: https://github.com/$(GITHUB_REPO)/releases/tag/$(TAG)"
