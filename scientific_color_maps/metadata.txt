@@ -1,5 +1,5 @@
 [general]
-name=Scientific Color Maps V9
+name=Scientific Color Maps
 description=Integrates "Scientific color maps V9" into the style manager
 category=Plugins
 hasProcessingProvider=False
