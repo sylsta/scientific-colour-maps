@@ -11,19 +11,19 @@ from pathlib import Path
 from urllib.parse import quote
 
 # PyQGIS
-from qgis.core import Qgis, QgsApplication
+from qgis.core import Qgis, QgsApplication, QgsSettings
 from qgis.gui import QgsOptionsPageWidget, QgsOptionsWidgetFactory
 from qgis.PyQt import uic
-from qgis.PyQt.QtCore import QUrl
+from qgis.PyQt.QtCore import QLocale, QUrl
 from qgis.PyQt.QtGui import QDesktopServices, QIcon
 
 # project
 from scientific_color_maps.__about__ import (
     __icon_path__,
     __title__,
-    __uri_homepage__,
     __uri_tracker__,
     __version__,
+    documentation_url,
 )
 from scientific_color_maps.toolbelt import PlgLogger, PlgOptionsManager
 from scientific_color_maps.toolbelt.preferences import PlgSettingsStructure
@@ -35,6 +35,11 @@ from scientific_color_maps.toolbelt.preferences import PlgSettingsStructure
 FORM_CLASS, _ = uic.loadUiType(
     Path(__file__).parent / "{}.ui".format(Path(__file__).stem)
 )
+
+
+def qgis_locale() -> str:
+    """Language of the QGIS interface, as two letters ("fr"), as the plugin translation."""
+    return (QgsSettings().value("locale/userLocale", QLocale().name()) or "en")[0:2]
 
 
 # ############################################################################
@@ -68,7 +73,7 @@ class ConfigOptionsPage(FORM_CLASS, QgsOptionsPageWidget):
         # customization
         self.btn_help.setIcon(QIcon(QgsApplication.iconPath("mActionHelpContents.svg")))
         self.btn_help.pressed.connect(
-            partial(QDesktopServices.openUrl, QUrl(__uri_homepage__))
+            partial(QDesktopServices.openUrl, QUrl(documentation_url(qgis_locale())))
         )
 
         self.btn_report.setIcon(
@@ -167,7 +172,7 @@ class PlgOptionsFactory(QgsOptionsWidgetFactory):
     def helpId(self) -> str:
         """Returns plugin help URL.
 
-        :return: plugin homepage url from about module
+        :return: URL of the plugin documentation, in the language of QGIS
         :rtype: str
         """
-        return __uri_homepage__
+        return documentation_url(qgis_locale())

@@ -22,6 +22,8 @@ Changed:
 - The colour maps folder is no longer a saved setting: once saved by the settings page, it kept pointing to the version 8 folder
 - The whole Scientific colour maps 9 release is kept in the repository, but the zip only takes what the plugin uses (QGIS colour ramps, SVG previews, TXT colour tables, PDFs): about 14 MB
 - The descriptions in the Plugin Manager no longer say "QGIS 3.x": the plugin also works with QGIS 4
+- New square icon, readable in the toolbar and the Plugin Manager (bars of batlow, vik and batlowS colours); it replaces the wide logo
+- *Plugins → Scientific Color Maps V9 → Help*, *Help → Plugins → Scientific Color Maps V9 - Documentation* and the *Help* button of the settings page open the documentation on Read the Docs, in the language of QGIS when it is translated (English otherwise); the *Help* button of the plugin window still opens the website of the Scientific colour maps
 - Releases are published by the CI (`make release` only pushes the tag, see `PUBLISH.md`): GitLab runs the tests in QGIS 3.40 (Qt5) and QGIS 4 (Qt6), builds the zip and runs the security scan of plugins.qgis.org on it, then copies the tag to GitHub, where a workflow creates the GitHub release and uploads the zip to plugins.qgis.org. The GitHub mirror only receives the branches, and the tags of releases that passed these checks
 
 Fixed:

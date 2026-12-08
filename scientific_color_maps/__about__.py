@@ -86,11 +86,28 @@ __title__: str = __plugin_md__.get("general").get("name")
 __title_clean__: str = "".join(e for e in __title__ if e.isalnum())
 
 __uri_homepage__: str = __plugin_md__.get("general").get("homepage")
+# Documentation (MkDocs on Read the Docs): English at the root, other languages in /<lang>/
+__uri_documentation__: str = "https://scientific-colour-maps.readthedocs.io/"
+DOCUMENTATION_LANGUAGES: tuple = ("ar", "el", "es", "fr", "it", "pt", "ru", "zh")
 __uri_repository__: str = __plugin_md__.get("general").get("repository")
 __uri_tracker__: str = __plugin_md__.get("general").get("tracker")
 __uri__: str = __uri_repository__
 
 __version__: str = __plugin_md__.get("general").get("version")
+
+
+def documentation_url(locale: str = "") -> str:
+    """URL of the documentation in the language of QGIS, English if not translated.
+
+    :param locale: QGIS locale, such as "fr" or "fr_FR"
+    :return: URL of the home page of the documentation
+    """
+    language = (locale or "")[:2].lower()
+    if language in DOCUMENTATION_LANGUAGES:
+        return f"{__uri_documentation__}{language}/"
+    return __uri_documentation__
+
+
 __version_info__: tuple = tuple(
     [
         int(num) if num.isdigit() else num

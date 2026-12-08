@@ -20,7 +20,7 @@ copyright: Copyright © 2026 Sylvain Théry – GNU GPL v2. Scientific colour ma
 theme:
   name: material
   logo: assets/logo.png
-  favicon: assets/batlowS.svg
+  favicon: assets/icon.svg
   icon:
     repo: fontawesome/brands/gitlab
   palette:

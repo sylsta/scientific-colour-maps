@@ -24,8 +24,8 @@ from scientific_color_maps.__about__ import (
     DIR_PLUGIN_ROOT,
     __icon_path__,
     __title__,
-    __uri_homepage__,
     __version__,
+    documentation_url,
 )
 from scientific_color_maps.gui.dlg_settings import PlgOptionsFactory
 from scientific_color_maps.gui.dlg_file_browser import ColorRampBrowserDialog
@@ -102,7 +102,7 @@ class ScientificColorMap:
             self.iface.mainWindow(),
         )
         self.action_help.triggered.connect(
-            partial(QDesktopServices.openUrl, QUrl(__uri_homepage__))
+            partial(QDesktopServices.openUrl, QUrl(documentation_url(self.locale)))
         )
 
         self.action_settings = QAction(
@@ -157,7 +157,7 @@ class ScientificColorMap:
             self.iface.mainWindow(),
         )
         self.action_help_plugin_menu_documentation.triggered.connect(
-            partial(QDesktopServices.openUrl, QUrl(__uri_homepage__))
+            partial(QDesktopServices.openUrl, QUrl(documentation_url(self.locale)))
         )
 
         self.iface.pluginHelpMenu().addAction(
