@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>      
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="300px" height="45px" viewBox="0 0 300 45">      
+  <g>      
+    <defs>      
+      <linearGradient id="lisbon" gradientUnits="objectBoundingBox" spreadMethod="pad" x1="0%" x2="100%" y1="0%" y2="0%">      
+        <stop offset="0.00%" stop-color="rgb(170, 156, 81)" stop-opacity="1.0000"/>      
+        <stop offset="3.70%" stop-color="rgb(170, 156, 81)" stop-opacity="1.0000"/>      
+        <stop offset="3.70%" stop-color="rgb(156, 141, 73)" stop-opacity="1.0000"/>      
+        <stop offset="7.41%" stop-color="rgb(156, 141, 73)" stop-opacity="1.0000"/>      
+        <stop offset="7.41%" stop-color="rgb(144, 127, 65)" stop-opacity="1.0000"/>      
+        <stop offset="11.11%" stop-color="rgb(144, 127, 65)" stop-opacity="1.0000"/>      
+        <stop offset="11.11%" stop-color="rgb(133, 116, 59)" stop-opacity="1.0000"/>      
+        <stop offset="14.81%" stop-color="rgb(133, 116, 59)" stop-opacity="1.0000"/>      
+        <stop offset="14.81%" stop-color="rgb(121, 103, 52)" stop-opacity="1.0000"/>      
+        <stop offset="18.52%" stop-color="rgb(121, 103, 52)" stop-opacity="1.0000"/>      
+        <stop offset="18.52%" stop-color="rgb(109, 90, 44)" stop-opacity="1.0000"/>      
+        <stop offset="22.22%" stop-color="rgb(109, 90, 44)" stop-opacity="1.0000"/>      
+        <stop offset="22.22%" stop-color="rgb(96, 76, 37)" stop-opacity="1.0000"/>      
+        <stop offset="25.93%" stop-color="rgb(96, 76, 37)" stop-opacity="1.0000"/>      
+        <stop offset="25.93%" stop-color="rgb(84, 62, 29)" stop-opacity="1.0000"/>      
+        <stop offset="29.63%" stop-color="rgb(84, 62, 29)" stop-opacity="1.0000"/>      
+        <stop offset="29.63%" stop-color="rgb(72, 50, 22)" stop-opacity="1.0000"/>      
+        <stop offset="33.33%" stop-color="rgb(72, 50, 22)" stop-opacity="1.0000"/>      
+        <stop offset="33.33%" stop-color="rgb(57, 37, 16)" stop-opacity="1.0000"/>      
+        <stop offset="37.04%" stop-color="rgb(57, 37, 16)" stop-opacity="1.0000"/>      
+        <stop offset="37.04%" stop-color="rgb(42, 27, 11)" stop-opacity="1.0000"/>      
+        <stop offset="40.74%" stop-color="rgb(42, 27, 11)" stop-opacity="1.0000"/>      
+        <stop offset="40.74%" stop-color="rgb(29, 19, 8)" stop-opacity="1.0000"/>      
+        <stop offset="44.44%" stop-color="rgb(29, 19, 8)" stop-opacity="1.0000"/>      
+        <stop offset="44.44%" stop-color="rgb(15, 10, 4)" stop-opacity="1.0000"/>      
+        <stop offset="48.15%" stop-color="rgb(15, 10, 4)" stop-opacity="1.0000"/>      
+        <stop offset="48.15%" stop-color="rgb(1, 6, 8)" stop-opacity="1.0000"/>      
+        <stop offset="51.85%" stop-color="rgb(1, 6, 8)" stop-opacity="1.0000"/>      
+        <stop offset="51.85%" stop-color="rgb(1, 17, 22)" stop-opacity="1.0000"/>      
+        <stop offset="55.56%" stop-color="rgb(1, 17, 22)" stop-opacity="1.0000"/>      
+        <stop offset="55.56%" stop-color="rgb(2, 28, 36)" stop-opacity="1.0000"/>      
+        <stop offset="59.26%" stop-color="rgb(2, 28, 36)" stop-opacity="1.0000"/>      
+        <stop offset="59.26%" stop-color="rgb(2, 42, 54)" stop-opacity="1.0000"/>      
+        <stop offset="62.96%" stop-color="rgb(2, 42, 54)" stop-opacity="1.0000"/>      
+        <stop offset="62.96%" stop-color="rgb(3, 57, 73)" stop-opacity="1.0000"/>      
+        <stop offset="66.67%" stop-color="rgb(3, 57, 73)" stop-opacity="1.0000"/>      
+        <stop offset="66.67%" stop-color="rgb(9, 72, 89)" stop-opacity="1.0000"/>      
+        <stop offset="70.37%" stop-color="rgb(9, 72, 89)" stop-opacity="1.0000"/>      
+        <stop offset="70.37%" stop-color="rgb(16, 85, 101)" stop-opacity="1.0000"/>      
+        <stop offset="74.07%" stop-color="rgb(16, 85, 101)" stop-opacity="1.0000"/>      
+        <stop offset="74.07%" stop-color="rgb(23, 100, 114)" stop-opacity="1.0000"/>      
+        <stop offset="77.78%" stop-color="rgb(23, 100, 114)" stop-opacity="1.0000"/>      
+        <stop offset="77.78%" stop-color="rgb(30, 114, 128)" stop-opacity="1.0000"/>      
+        <stop offset="81.48%" stop-color="rgb(30, 114, 128)" stop-opacity="1.0000"/>      
+        <stop offset="81.48%" stop-color="rgb(36, 127, 140)" stop-opacity="1.0000"/>      
+        <stop offset="85.19%" stop-color="rgb(36, 127, 140)" stop-opacity="1.0000"/>      
+        <stop offset="85.19%" stop-color="rgb(43, 141, 153)" stop-opacity="1.0000"/>      
+        <stop offset="88.89%" stop-color="rgb(43, 141, 153)" stop-opacity="1.0000"/>      
+        <stop offset="88.89%" stop-color="rgb(50, 154, 165)" stop-opacity="1.0000"/>      
+        <stop offset="92.59%" stop-color="rgb(50, 154, 165)" stop-opacity="1.0000"/>      
+        <stop offset="92.59%" stop-color="rgb(57, 170, 180)" stop-opacity="1.0000"/>      
+        <stop offset="96.30%" stop-color="rgb(57, 170, 180)" stop-opacity="1.0000"/>      
+        <stop offset="96.30%" stop-color="rgb(66, 187, 196)" stop-opacity="1.0000"/>      
+        <stop offset="100.00%" stop-color="rgb(66, 187, 196)" stop-opacity="1.0000"/>      
+      </linearGradient>      
+    </defs>      
+    <rect fill="url(#lisbon)" x="4" y="4" width="292" height="37" stroke="black" stroke-width="1"/>      
+  </g>      
+  <metadata>      
+    <creator name="FabioCrameri" version="1.0"/>      
+    <creator url="www.fabiocrameri.ch/colourmaps"/>      
+    <created date="Thu Jun 29 17:00:00 2017"/>      
+  </metadata>      
+</svg>      
+      

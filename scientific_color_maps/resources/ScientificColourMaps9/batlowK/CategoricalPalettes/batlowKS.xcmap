@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<Colormaps xmlns="http://pdgm.com/Gocad/ColormapEntity/2.8.0">
+
+  <ColormapEntity>
+	<!--www.fabiocrameri.ch/colourmaps-->
+    <Name>scientific-batlowKS</Name>
+    <Kind>linear</Kind>
+    <Colors>
+      <Color index="0" rgb="0.016676 0.020805 0.040926"/>
+      <Color index="1" rgb="0.99233 0.75226 0.83741"/>
+      <Color index="2" rgb="0.47016 0.48688 0.25626"/>
+      <Color index="3" rgb="0.22388 0.3352 0.37338"/>
+      <Color index="4" rgb="0.89242 0.63173 0.37095"/>
+      <Color index="5" rgb="0.10711 0.18487 0.26906"/>
+      <Color index="6" rgb="0.98132 0.68249 0.60546"/>
+      <Color index="7" rgb="0.32882 0.41049 0.33152"/>
+      <Color index="8" rgb="0.67899 0.57225 0.22407"/>
+      <Color index="9" rgb="0.27451 0.37612 0.36101"/>
+      <Color index="10" rgb="0.79744 0.60671 0.27432"/>
+      <Color index="11" rgb="0.16518 0.27159 0.34975"/>
+      <Color index="12" rgb="0.95186 0.65507 0.4877"/>
+      <Color index="13" rgb="0.068488 0.10077 0.15259"/>
+      <Color index="14" rgb="0.99219 0.71468 0.71941"/>
+      <Color index="15" rgb="0.39498 0.44786 0.29318"/>
+      <Color index="16" rgb="0.56237 0.52888 0.22694"/>
+      <Color index="17" rgb="0.43069 0.46688 0.27444"/>
+      <Color index="18" rgb="0.51395 0.50768 0.23984"/>
+      <Color index="19" rgb="0.36248 0.42988 0.31167"/>
+      <Color index="20" rgb="0.61508 0.54979 0.22021"/>
+      <Color index="21" rgb="0.3022 0.39435 0.34686"/>
+      <Color index="22" rgb="0.73564 0.58973 0.2404"/>
+      <Color index="23" rgb="0.25137 0.35887 0.36964"/>
+      <Color index="24" rgb="0.84591 0.61918 0.31523"/>
+      <Color index="25" rgb="0.19762 0.309 0.36856"/>
+      <Color index="26" rgb="0.92453 0.64234 0.42439"/>
+      <Color index="27" rgb="0.13653 0.23293 0.31929"/>
+      <Color index="28" rgb="0.96864 0.66726 0.54318"/>
+      <Color index="29" rgb="0.08645 0.1432 0.21576"/>
+      <Color index="30" rgb="0.98808 0.69692 0.65882"/>
+      <Color index="31" rgb="0.050791 0.067321 0.10271"/>
+      <Color index="32" rgb="0.99336 0.73148 0.77336"/>
+      <Color index="33" rgb="0.3452 0.42003 0.32184"/>
+      <Color index="34" rgb="0.64671 0.56129 0.22035"/>
+      <Color index="35" rgb="0.28807 0.38529 0.35445"/>
+      <Color index="36" rgb="0.76718 0.59862 0.25545"/>
+      <Color index="37" rgb="0.2379 0.34774 0.3725"/>
+      <Color index="38" rgb="0.87044 0.62559 0.34216"/>
+      <Color index="39" rgb="0.18163 0.29131 0.36115"/>
+      <Color index="40" rgb="0.93938 0.64857 0.4559"/>
+      <Color index="41" rgb="0.12111 0.20915 0.29601"/>
+      <Color index="42" rgb="0.97574 0.6747 0.5745"/>
+      <Color index="43" rgb="0.076809 0.121 0.18387"/>
+      <Color index="44" rgb="0.99055 0.70562 0.68909"/>
+      <Color index="45" rgb="0.033368 0.045525 0.075874"/>
+      <Color index="46" rgb="0.99315 0.74166 0.80502"/>
+      <Color index="47" rgb="0.45275 0.47819 0.26394"/>
+      <Color index="48" rgb="0.48837 0.49571 0.24894"/>
+      <Color index="49" rgb="0.41496 0.45861 0.28248"/>
+      <Color index="50" rgb="0.53412 0.51674 0.23373"/>
+      <Color index="51" rgb="0.38069 0.44004 0.30118"/>
+      <Color index="52" rgb="0.58448 0.53792 0.22312"/>
+      <Color index="53" rgb="0.3171 0.4035 0.33838"/>
+      <Color index="54" rgb="0.70336 0.58003 0.2295"/>
+      <Color index="55" rgb="0.26457 0.36899 0.3652"/>
+      <Color index="56" rgb="0.819 0.61228 0.29074"/>
+      <Color index="57" rgb="0.2129 0.32467 0.37243"/>
+      <Color index="58" rgb="0.90716 0.63626 0.39348"/>
+      <Color index="59" rgb="0.15278 0.25562 0.33834"/>
+      <Color index="60" rgb="0.95979 0.66017 0.51153"/>
+      <Color index="61" rgb="0.097621 0.16673 0.24691"/>
+      <Color index="62" rgb="0.98464 0.68855 0.62844"/>
+      <Color index="63" rgb="0.062687 0.086805 0.13028"/>
+      <Color index="64" rgb="0.99294 0.72172 0.74235"/>
+      <Color index="65" rgb="0.44156 0.4725 0.26917"/>
+      <Color index="66" rgb="0.50097 0.50167 0.24425"/>
+      <Color index="67" rgb="0.40483 0.4532 0.28782"/>
+      <Color index="68" rgb="0.54806 0.52281 0.23011"/>
+      <Color index="69" rgb="0.37146 0.43492 0.30648"/>
+      <Color index="70" rgb="0.59963 0.54389 0.22132"/>
+      <Color index="71" rgb="0.35372 0.42492 0.31682"/>
+      <Color index="72" rgb="0.6308 0.55559 0.21985"/>
+      <Color index="73" rgb="0.3369 0.41522 0.32675"/>
+      <Color index="74" rgb="0.6628 0.56685 0.22172"/>
+      <Color index="75" rgb="0.30956 0.3989 0.34273"/>
+      <Color index="76" rgb="0.71956 0.58498 0.23446"/>
+      <Color index="77" rgb="0.29505 0.38982 0.35078"/>
+      <Color index="78" rgb="0.75155 0.59428 0.24743"/>
+      <Color index="79" rgb="0.28123 0.38074 0.35787"/>
+      <Color index="80" rgb="0.78251 0.60276 0.26442"/>
+      <Color index="81" rgb="0.25796 0.36403 0.36759"/>
+      <Color index="82" rgb="0.83274 0.6158 0.30263"/>
+      <Color index="83" rgb="0.24466 0.35345 0.37129"/>
+      <Color index="84" rgb="0.85849 0.62243 0.32842"/>
+      <Color index="85" rgb="0.23097 0.34166 0.37322"/>
+      <Color index="86" rgb="0.88176 0.62869 0.35636"/>
+      <Color index="87" rgb="0.20536 0.31708 0.37089"/>
+      <Color index="88" rgb="0.91617 0.63928 0.40884"/>
+      <Color index="89" rgb="0.18971 0.30039 0.36533"/>
+      <Color index="90" rgb="0.93226 0.64542 0.44009"/>
+      <Color index="91" rgb="0.17346 0.2817 0.35599"/>
+      <Color index="92" rgb="0.9459 0.65179 0.47179"/>
+      <Color index="93" rgb="0.14462 0.24444 0.32938"/>
+      <Color index="94" rgb="0.96445 0.66368 0.52739"/>
+      <Color index="95" rgb="0.1287 0.22116 0.30815"/>
+      <Color index="96" rgb="0.9724 0.67094 0.55888"/>
+      <Color index="97" rgb="0.11392 0.19704 0.28295"/>
+      <Color index="98" rgb="0.9787 0.67856 0.59003"/>
+      <Color index="99" rgb="0.091864 0.15482 0.23151"/>
+    </Colors>
+  </ColormapEntity>
+
+</Colormaps>
