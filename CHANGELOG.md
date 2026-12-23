@@ -6,7 +6,7 @@ Before tagging a release, add a `## X.Y.Z - YYYY-MM-DD` section, then run `make 
 
 <!-- the documentation (help/changelog.en.md) includes this file between the two markers -->
 <!-- --8<-- [start:changelog] -->
-## 3.0.0 - 2026-12-08
+## 3.0.0 - 2026-12-23
 
 Added:
 
